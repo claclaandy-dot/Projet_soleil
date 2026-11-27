@@ -48,7 +48,7 @@ def afficher_spectre_xenon():
 
 
 ### --- Tracer et suivi de rayons --- ###
-def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detector_width, z_observateur=None, longueur_libre=p.longueur_libre, max_reflexions=p.max_reflexions, epsilon=p.epsilon, rayons_observateur=None):
+def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detector_width, z_observateur=None, longueur_libre=p.longueur_libre, max_reflexions=p.max_reflexions, epsilon=p.epsilon, rayons_observateur=None, impacts_detecteur=None):
 # Suit un rayon et calcule automatiquement toutes ses intersections et réflexions
     position = np.array(origine, dtype=float)
     direction = np.array(direction, dtype=float)
@@ -62,6 +62,8 @@ def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detect
     # Liste fournie par main.py pour récupérer les positions
     if rayons_observateur is None:
         rayons_observateur = []
+    if impacts_detecteur is None:
+        impacts_detecteur = []
     while nb_reflexions < max_reflexions:
         # Recherche du prochain miroir rencontré
         prochaine_intersection = None
@@ -76,7 +78,7 @@ def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detect
         t_detecteur = None
         point_detecteur = None
         if direction[1] > 1e-12:
-            t = (p.detector_z - position[1]) / direction[1]
+            t = (detector_z - position[1]) / direction[1]
             if t > 1e-9:
                 x_det = position[0] + t * direction[0]
                 if abs(x_det - detector_x) <= detector_width / 2:
@@ -85,9 +87,10 @@ def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detect
         
         # CAS 1 : LE DÉTECTEUR EST RENCONTRÉ EN PREMIER
         if (t_detecteur is not None and (prochaine_intersection is None or t_detecteur < prochaine_intersection[0])):
-            couleur = ("blue" if dernier_miroir == "Miroir convexe" else "blue")
-            ax.plot([position[1], detector_z], [position[0], point_detecteur[0]], color=couleur, alpha=0.65, linewidth=0.8)
+            ax.plot([position[1], detector_z], [position[0], point_detecteur[0]], color="blue", alpha=0.65, linewidth=0.8)
             touche_detecteur = True
+            # Enregistrement de la position d'impact
+            impacts_detecteur.append(x_det)
             break
 
         # CAS 2 : AUCUN MIROIR NI DÉTECTEUR RENCONTRÉ

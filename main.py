@@ -14,11 +14,11 @@ from PySide6.QtUiTools import QUiLoader
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 # Import dossiers .py
 import parametres as p
-from IHM import spectre_xenon, schema_optique
+from IHM import spectre_xenon, schema_optique, afficher_resultats
 from simulation import afficher_spectre_xenon, tracer_rayon
 from calculs import ajouter_miroirs, intersection_miroir, calcul_reflexion
 from schema import dessiner_schema_optique
-from resultats import calculer_taille_angulaire, formater_resultats_rayons, formater_resultats_observation, afficher_resultats
+from resultats import calculer_taille_angulaire, diagnostiquer_convergence, calculer_convergence_rayons, formater_resultats_rayons, formater_resultats_observation, formater_taille_angulaire
 
 
 ### --- IHM --- ###
@@ -74,6 +74,14 @@ nombre_detecteur = 0
 nombre_rayons_valides = 0
 # Liste des rayons atteignant le plan d'observation
 rayons_observateur = []
+# Historiques des rayons après chaque miroir
+historiques_par_miroir = {
+    miroir["name"]: []
+    for miroir in p.miroirs
+}
+rayons_parcours_complet = []
+impacts_detecteur = []
+
 # Traçage de chaque rayon
 for source_x in positions_x:
     for angle in angles:
@@ -92,8 +100,20 @@ for source_x in positions_x:
                 detector_x=p.detector_x,
                 detector_width=p.detector_width,
                 z_observateur=p.z_observateur,
-                rayons_observateur=rayons_observateur
+                rayons_observateur=rayons_observateur,
+                impacts_detecteur=impacts_detecteur
             )
+            # Enregistrement des positions et directions après réflexion
+            for nom, point, direction_ref in zip(
+                historique_miroirs,
+                historique_points,
+                historique_directions
+            ):
+                historiques_par_miroir[nom].append({
+                    "point": point.copy(),
+                    "direction": direction_ref.copy(),
+                    "source_x": source_x
+                })
             # Comptabilisation des réflexions
             for nom_miroir, nombre in compteur.items():
                 nombre_reflexions[nom_miroir] += nombre
@@ -101,20 +121,103 @@ for source_x in positions_x:
             if touche_detecteur:
                 nombre_detecteur += 1
             # Vérification du parcours optique complet
-            if historique_miroirs == ["Miroir parabolique", "Miroir convexe", "Miroir concave"]:
+            if historique_miroirs == [
+                "Miroir parabolique",
+                "Miroir convexe",
+                "Miroir concave"
+            ]:
                 nombre_rayons_valides += 1
+
+                rayons_parcours_complet.append({
+                    "point": historique_points[-1].copy(),
+                    "direction": historique_directions[-1].copy(),
+                    "source_x": source_x
+                })
+
+
+# Afficher l'histograme et les graphes en dehors de l'IHM               
+if impacts_detecteur:
+    fig_impacts, ax_impacts = plt.subplots()
+
+    ax_impacts.hist(
+        impacts_detecteur,
+        bins=20,
+        edgecolor="black"
+    )
+
+    ax_impacts.set_title("Répartition des rayons sur le détecteur")
+    ax_impacts.set_xlabel("Position x (mm)")
+    ax_impacts.set_ylabel("Nombre de rayons")
+    ax_impacts.grid(True, alpha=0.3)
+
+    plt.show()
+else:
+    print("Aucun rayon n'a atteint le détecteur.")
+
+
+print("\n--- RAYONS AYANT SUIVI LE PARCOURS COMPLET ---")
+print(f"Nombre de rayons : {len(rayons_parcours_complet)}")
+
+# Calcul de la convergence après le dernier miroir
+resultat_image_globale = calculer_convergence_rayons(rayons_parcours_complet)
+# Visualisation des rayons après le dernier miroir : Ajouter le tracé des prolongements
+if resultat_image_globale is not None:
+    x_image = resultat_image_globale["x_image"]
+    z_image = resultat_image_globale["z_image"]
+    for rayon in rayons_parcours_complet:
+        point = np.asarray(rayon["point"], dtype=float)
+        direction = np.asarray(rayon["direction"], dtype=float)
+        # Normalisation de la direction
+        direction = direction / np.linalg.norm(direction)
+        # Calcul du prolongement jusqu'au point image estimé
+        t_image = (z_image - point[1]) / direction[1]
+        point_image = point + t_image * direction
+        # Vérifier que le prolongement va bien vers l'image
+        if t_image <= 0:
+            continue
+        # Tracé du prolongement du rayon
+        ax_schema.plot([point[1], point_image[1]], [point[0], point_image[0]], color="red", linestyle="--", alpha=0.6, linewidth=1)
+    # Affichage du point de convergence estimé
+    ax_schema.scatter(z_image, x_image, color="red", marker="x", s=80, label="Image estimée")
+    ax_schema.legend()
+
+print("\n--- IMAGE GLOBALE APRÈS LE TROISIÈME MIROIR ---")
+if resultat_image_globale is None:
+    print("Impossible de déterminer une position de convergence.")
+else:
+    print(
+        f"Position estimée : "
+        f"x = {resultat_image_globale['x_image']:.3f} mm, "
+        f"z = {resultat_image_globale['z_image']:.3f} mm"
+    )
+
+diagnostic = diagnostiquer_convergence(rayons_parcours_complet, resultat_image_globale)
+if diagnostic is not None:
+    print(f"Écart moyen : {diagnostic['distance_moyenne']:.3f} mm")
+    print(f"Écart maximal : {diagnostic['distance_max']:.3f} mm")
+    print(f"Rayons convergents : {diagnostic['rayons_convergents']}")
+    print(f"Rayons divergents : {diagnostic['rayons_divergents']}")
+
 
 
 ### --- Schéma --- ###
 schema_optique(window, "Schema_optique", fig_schema)
 
 
-### --- Résultats --- ###
+
+### --- RESULTATS --- ###
+# 1. Résultats des rayons
 texte_rayons = formater_resultats_rayons(nombre_rayons, nombre_rayons_valides, nombre_reflexions, nombre_detecteur)
 afficher_resultats(window, "resultats_rayons", texte_rayons)
+# 2. Calcul de la taille angulaire
 resultats_observation = calculer_taille_angulaire(rayons_observateur)
+# Résultats de l'observation
 texte_observation = formater_resultats_observation(resultats_observation)
-afficher_resultats(window, "resultats_text", texte_observation)
+afficher_resultats( window, "resultats_observation", texte_observation)
+# 3. Résultats de la taille angulaire
+texte_angulaire = formater_taille_angulaire(resultats_observation)
+afficher_resultats(window, "resultats_angulaires", texte_angulaire)
+
 
 window.show()
 app.exec()
