@@ -1,3 +1,6 @@
+
+# pyside6-designer
+
 # Import bibliothèques
 import numpy as np
 import matplotlib.pyplot as plt
@@ -10,9 +13,12 @@ from PySide6.QtCore import QFile
 from PySide6.QtUiTools import QUiLoader
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 # Import dossiers .py
-import Parametres as p
-from Fonctions_IHM import spectre_xenon, schema_optique
-from Fonctions_main import afficher_spectre_xenon, ajouter_miroirs, intersection_miroir, calcul_reflexion, tracer_rayon
+import parametres as p
+from IHM import spectre_xenon, schema_optique
+from simulation import afficher_spectre_xenon, tracer_rayon
+from calculs import ajouter_miroirs, intersection_miroir, calcul_reflexion
+from schema import dessiner_schema_optique
+from resultats import calculer_taille_angulaire, formater_resultats_rayons, formater_resultats_observation, afficher_resultats
 
 
 ### --- IHM --- ###
@@ -52,146 +58,63 @@ detecteur = IrradianceDetectorConfig(width=p.detector_width, height=p.detector_w
 scene.add_detector("Detecteur", CoordinateSystem(z=p.detector_z, x=p.detector_x), detecteur)
 
 
+### --- Schéma optique --- ###
+fig_schema, ax_schema = dessiner_schema_optique()
 
 
-
-
-
-
-
-''' AFFICHAGE DU SYSTÈME OPTIQUE '''
-fig_schema, ax_schema = plt.subplots(figsize=(12, 7), constrained_layout=True)
-# Détecteur
-ax_schema.plot([p.detector_z, p.detector_z], [p.detector_x - p.detector_width / 2, p.detector_x + p.detector_width / 2], color="blue", linewidth=5, label="Détecteur")
-# Affichage automatique des miroirs avec leur inclinaison
-for miroir in p.miroirs:
-    R = miroir["R"]
-    z_vertex = miroir["z"]
-    x_vertex = miroir.get("x", 0.0)
-    aperture = miroir["aperture"]
-    alpha = np.radians(miroir.get("angle_deg", 0.0))
-    # Vecteur normal
-    nx0 = np.sin(alpha)
-    nz0 = np.cos(alpha)
-    # Vecteur tangent
-    tx = np.cos(alpha)
-    tz = -np.sin(alpha)
-    # Coordonnée locale sur le miroir
-    u = np.linspace(-aperture, aperture, 300)
-    if miroir["type"] == "parabole":
-        sag = u**2 / (2 * R)
-        couleur = "black"
-    elif miroir["type"] == "sphere":
-        sag = R - np.sqrt(R**2 - u**2)
-        couleur = "darkorange"
-    # Conversion des coordonnées locales en coordonnées globales
-    x_profil = x_vertex + u * tx + sag * nx0
-    z_profil = z_vertex + u * tz + sag * nz0
-    ax_schema.plot(z_profil, x_profil, color=couleur, linewidth=4, label=miroir["name"], zorder=10)
-# Source étendue
-ax_schema.plot([p.angle_max, p.angle_max], [-p.source_width / 2, p.source_width / 2], color="red", linewidth=5, label="Source étendue", zorder=5)
-
-''' GÉNÉRATION DES RAYONS '''
+### --- Traçage des rayons optiques --- ###
+# Positions de départ des rayons sur la source
 positions_x = np.linspace(-p.source_width / 2, p.source_width / 2, p.nb_positions_source)
+# Angles de départ des rayons
 angles = np.linspace(-p.angle_max, p.angle_max, p.nb_rayons)
-# Compteurs généraux
+# Initialisation des compteurs
 nombre_rayons = 0
 nombre_reflexions = {miroir["name"]: 0 for miroir in p.miroirs}
 nombre_detecteur = 0
-rayons_observateur = []
 nombre_rayons_valides = 0
-rayons_3_reflexions = []
+# Liste des rayons atteignant le plan d'observation
+rayons_observateur = []
+# Traçage de chaque rayon
 for source_x in positions_x:
     for angle in angles:
         theta = np.radians(angle)
-        # Deux directions d'émission
+        # Deux directions possibles
         directions = [(-np.sin(theta), -np.cos(theta)), (np.sin(theta), np.cos(theta))]
         for direction in directions:
             nombre_rayons += 1
-            nb_ref, compteur, touche_detecteur, historique, points, directions_ref = tracer_rayon(
-                ax_schema,
-                origine=(source_x, p.angle_max),
+            # Traçage du rayon
+            (nb_reflexions, compteur, touche_detecteur, historique_miroirs, historique_points, historique_directions) = tracer_rayon(
+                ax=ax_schema,
+                origine=(source_x, p.source_z),
                 direction=direction,
                 miroirs=p.miroirs,
                 detector_z=p.detector_z,
                 detector_x=p.detector_x,
                 detector_width=p.detector_width,
                 z_observateur=p.z_observateur,
-                longueur_libre=p.longueur_libre,
-                max_reflexions=p.max_reflexions
-            )  
-            # Vérification du trajet optique complet
-            if historique == ["Miroir parabolique", "Miroir convexe", "Miroir concave"]:
-                nombre_rayons_valides += 1
-                rayons_3_reflexions.append({"source_x": source_x, "points": points, "directions": directions_ref})
-            # Mise à jour des compteurs généraux
-            for nom in nombre_reflexions:
-                nombre_reflexions[nom] += compteur[nom]
+                rayons_observateur=rayons_observateur
+            )
+            # Comptabilisation des réflexions
+            for nom_miroir, nombre in compteur.items():
+                nombre_reflexions[nom_miroir] += nombre
+            # Comptabilisation des rayons atteignant le détecteur
             if touche_detecteur:
                 nombre_detecteur += 1
+            # Vérification du parcours optique complet
+            if historique_miroirs == ["Miroir parabolique", "Miroir convexe", "Miroir concave"]:
+                nombre_rayons_valides += 1
 
-# Affichage final, après tous les rayons
-resultats_rayons = (
-    f"Nombre total de rayons : {nombre_rayons} \n"
-    f"Nombre de rayons ayant atteint les trois miroirs : {nombre_rayons_valides} \n"
-    f"Compteurs de réflexions : {nombre_reflexions} \n"
-    f"Nombre de rayons reçus par le détecteur : {nombre_detecteur}"
-)
 
-zone_resultats = window.findChild(QPlainTextEdit, "resultats_rayons")
-if zone_resultats is None:
-    raise RuntimeError("Widget 'resultats_rayons' introuvable dans le fichier .ui")
-zone_resultats.setReadOnly(True)
-zone_resultats.setPlainText(resultats_rayons)
+### --- Schéma --- ###
+schema_optique(window, "Schema_optique", fig_schema)
 
-''' CALCUL DE LA TAILLE ANGULAIRE APPARENTE '''
-if len(rayons_observateur) >= 2:
-    # Position de l'observateur sur l'axe du troisième miroir
-    x_observateur = p.miroirs[-1]["x"]
-    p.z_observateur = p.z_observateur
-    # Positions extrêmes des rayons dans le plan d'observation
-    x_min = np.min(rayons_observateur)
-    x_max = np.max(rayons_observateur)
-    # Angles des deux rayons extrêmes vus depuis l'observateur
-    theta_min = np.arctan2(x_min - x_observateur, D)
-    theta_max = np.arctan2(x_max - x_observateur, D)
-    # Taille angulaire en radians
-    taille_angulaire_rad = abs(theta_max - theta_min)
-    # Largeur du faisceau
-    largeur_faisceau = x_max - x_min
-    # Conversion
-    taille_angulaire_deg = np.degrees(taille_angulaire_rad)
-    taille_angulaire_mrad = taille_angulaire_rad * 1000
-    texte_resultats = (
-        "----- OBSERVATION EN SORTIE DU SYSTÈME -----\n"
-        f"Position de l'observateur : X = {x_observateur:.3f} mm\n"
-        f"Position de l'observateur : Z = {p.z_observateur:.3f} mm\n"
-        f"Distance d'observation : {D:.1f} mm\n"
-        f"Position minimale : {x_min:.3f} mm\n"
-        f"Position maximale : {x_max:.3f} mm\n"
-        f"Largeur du faisceau : {largeur_faisceau:.3f} mm\n"
-        f"Taille angulaire : {taille_angulaire_deg:.5f} degrés\n"
-        f"Taille angulaire : {taille_angulaire_mrad:.5f} mrad"
-    )
-else:
-    texte_resultats = "Pas assez de rayons atteignent le plan d'observation."
 
-zone_resultats = window.findChild(QPlainTextEdit, "resultats_text")
-if zone_resultats is None:
-    raise RuntimeError("Widget 'resultats_text' introuvable dans le fichier .ui")
-zone_resultats.setReadOnly(True)
-zone_resultats.setPlainText(texte_resultats)
+### --- Résultats --- ###
+texte_rayons = formater_resultats_rayons(nombre_rayons, nombre_rayons_valides, nombre_reflexions, nombre_detecteur)
+afficher_resultats(window, "resultats_rayons", texte_rayons)
+resultats_observation = calculer_taille_angulaire(rayons_observateur)
+texte_observation = formater_resultats_observation(resultats_observation)
+afficher_resultats(window, "resultats_text", texte_observation)
 
-''' PRÉSENTATION DU SCHÉMA '''
-ax_schema.set_xlabel("Distance Z (mm)")
-ax_schema.set_ylabel("Position X (mm)")
-ax_schema.set_title("Schéma optique - source étendue et miroirs")
-ax_schema.set_xlim(-100, 2000)
-ax_schema.set_ylim(-800, 200)
-ax_schema.grid(True)
-ax_schema.legend()
-ax_schema.set_aspect("equal", adjustable="box")
-
-canvas_schema = schema_optique(window, "Schema_optique", fig_schema)
 window.show()
 app.exec()

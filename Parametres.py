@@ -1,6 +1,3 @@
-# Import bibliothèques
-import numpy as np
-import matplotlib.pyplot as plt
 
 
 # Miroirs
@@ -17,10 +14,12 @@ miroirs = [
     {"name": "Miroir concave", "type": "sphere", "z": -45.0, "x":-430.0, "R": 2000.0, "aperture": 100.0, "angle_deg": 17.5, "reflectance": 0.95},
 ]
 
+
 # Source
 source_width = 2.0          # Largeur de la source
 source_height = 1.0         # Hauteur de la source
 nb_positions_source = 50    # Nombre de positions de la source
+
 
 # Rayons
 nb_rayons = 4               # Nombre total de rayons lumineux simulés
@@ -29,6 +28,7 @@ max_reflexions = 10         # Nombre maximal de réflexions autorisées par rayo
 epsilon = 1e-6              # Distance de décalage après une réflexion (en mm)
 angle_max = 10.0            # Angle de divergence de la source
 source_z = 0.0              # Placement de la source
+
 
 # Détecteur
 detector_x = -430.0                  # Selon axe x (horizontale)

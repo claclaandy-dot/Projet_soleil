@@ -1,10 +1,11 @@
+
+
 # Import pour l'IHM
 from PySide6.QtWidgets import QApplication, QVBoxLayout, QWidget, QSizePolicy, QPlainTextEdit
 from PySide6.QtCore import QFile
 from PySide6.QtUiTools import QUiLoader
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
-# Import dossiers .py
-from Fonctions_main import afficher_spectre_xenon
+
 
 ''' Ajout de dans l'IHM '''
 
