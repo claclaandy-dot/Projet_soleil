@@ -39,8 +39,7 @@ def afficher_spectre_xenon():
     weights = intensities.copy()
     # Création du spectre, ajout des étiquettes
     fig_spectre, ax_spectre = plt.subplots(constrained_layout=True)
-    #plt.figure(figsize=(12, 5))
-    ax_spectre.plot(wavelengths_nm, intensities, '-o')
+    ax_spectre.plot(wavelengths_nm, intensities, color="blue")
     ax_spectre.set_xlabel("Longueur d'onde (nm)")
     ax_spectre.set_ylabel("Irradiance spectrale")
     ax_spectre.set_title("Spectre mesuré de la lampe à arc xénon")
@@ -86,16 +85,14 @@ def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detect
         
         # CAS 1 : LE DÉTECTEUR EST RENCONTRÉ EN PREMIER
         if (t_detecteur is not None and (prochaine_intersection is None or t_detecteur < prochaine_intersection[0])):
-            couleur = ("blue" if dernier_miroir == "Miroir convexe"
-                else "red"
-            )
+            couleur = ("blue" if dernier_miroir == "Miroir convexe" else "blue")
             ax.plot([position[1], detector_z], [position[0], point_detecteur[0]], color=couleur, alpha=0.65, linewidth=0.8)
             touche_detecteur = True
             break
 
         # CAS 2 : AUCUN MIROIR NI DÉTECTEUR RENCONTRÉ
         if prochaine_intersection is None:
-            couleur = "blue" if dernier_miroir == "Miroir concave" else "red"
+            couleur = "blue" if dernier_miroir == "Miroir concave" else "blue"
             if z_observateur is not None and abs(direction[1]) > 1e-12:
                 t_obs = (z_observateur - position[1]) / direction[1]
                 if t_obs > 1e-9:
@@ -118,7 +115,7 @@ def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detect
         # CAS 3 : LE RAYON RENCONTRE UN MIROIR
         t, point, normale, miroir = prochaine_intersection
         x_hit, z_hit = point
-        couleur = ("purple" if dernier_miroir == "Miroir convexe" else "red")
+        couleur = ("blue" if dernier_miroir == "Miroir convexe" else "blue")
         # Tracé du segment incident
         ax.plot([position[1], z_hit], [position[0], x_hit], color=couleur, alpha=0.55, linewidth=0.8)
         # Calcul de la réflexion

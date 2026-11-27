@@ -46,13 +46,19 @@ def calculer_taille_angulaire(rayons_observateur):
 ### --- Mise en forme des résultats des rayons --- ###
 def formater_resultats_rayons(nombre_rayons, nombre_rayons_valides, nombre_reflexions, nombre_detecteur):
     texte = (
+        f"----- RESULTATS DES RAYONS -----\n"
+        f"  \n"
         f"Nombre total de rayons : {nombre_rayons}\n"
+        f"  \n"
         f"Nombre de rayons ayant atteint les trois miroirs : "
         f"{nombre_rayons_valides}\n"
-        f"Compteurs de réflexions : {nombre_reflexions}\n"
-        f"Nombre de rayons reçus par le détecteur : "
-        f"{nombre_detecteur}"
-    )
+        f"  \n"
+        f"Compteurs de réflexions : \n")
+    for nom_miroir, nombre in nombre_reflexions.items():
+        texte += f"{nom_miroir} : {nombre}\n"
+    texte+=(
+    f"\nNombre de rayons reçus par le détecteur : "
+    f"{nombre_detecteur}")
     return texte
 
 
@@ -62,20 +68,28 @@ def formater_resultats_observation(resultats):
         return ("Pas assez de rayons atteignent le plan d'observation.")
     texte = (
         "----- OBSERVATION EN SORTIE DU SYSTÈME -----\n"
+        f"  \n"
         f"Position de l'observateur : "
         f"X = {resultats['x_observateur']:.3f} mm\n"
+        f"  \n"
         f"Position de l'observateur : "
         f"Z = {resultats['z_observateur']:.3f} mm\n"
+        f"  \n"
         f"Distance d'observation : "
         f"{resultats['distance']:.1f} mm\n"
+        f"  \n"
         f"Position minimale : "
         f"{resultats['x_min']:.3f} mm\n"
+        f"  \n"
         f"Position maximale : "
         f"{resultats['x_max']:.3f} mm\n"
+        f"  \n"
         f"Largeur du faisceau : "
         f"{resultats['largeur_faisceau']:.3f} mm\n"
+        f"  \n"
         f"Taille angulaire : "
         f"{resultats['taille_angulaire_deg']:.5f} degrés\n"
+        f"  \n"
         f"Taille angulaire : "
         f"{resultats['taille_angulaire_mrad']:.5f} mrad"
     )

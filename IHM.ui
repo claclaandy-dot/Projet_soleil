@@ -10,57 +10,33 @@
     <height>919</height>
    </rect>
   </property>
+  <property name="font">
+   <font>
+    <bold>true</bold>
+   </font>
+  </property>
   <property name="windowTitle">
    <string>Dialog</string>
   </property>
-  <widget class="QFrame" name="Zone">
-   <property name="geometry">
-    <rect>
-     <x>930</x>
-     <y>100</y>
-     <width>691</width>
-     <height>401</height>
-    </rect>
-   </property>
-   <property name="frameShape">
-    <enum>QFrame::Shape::StyledPanel</enum>
-   </property>
-   <property name="frameShadow">
-    <enum>QFrame::Shadow::Raised</enum>
-   </property>
-   <widget class="QWidget" name="Schema_optique" native="true">
-    <property name="geometry">
-     <rect>
-      <x>10</x>
-      <y>10</y>
-      <width>671</width>
-      <height>381</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <fontweight>ExtraBold</fontweight>
-     </font>
-    </property>
-   </widget>
-  </widget>
   <widget class="QLabel" name="Titre">
    <property name="geometry">
     <rect>
-     <x>200</x>
+     <x>420</x>
      <y>0</y>
-     <width>1001</width>
+     <width>631</width>
      <height>51</height>
     </rect>
    </property>
    <property name="font">
     <font>
+     <family>Calibri</family>
      <pointsize>25</pointsize>
      <bold>false</bold>
+     <underline>false</underline>
     </font>
    </property>
    <property name="text">
-    <string>Logiciel de simulation de banc optique pour la conception du solaire</string>
+    <string>Logiciel de simulation et conception du solaire</string>
    </property>
   </widget>
   <widget class="QLabel" name="Logo">
@@ -68,8 +44,8 @@
     <rect>
      <x>20</x>
      <y>10</y>
-     <width>121</width>
-     <height>41</height>
+     <width>161</width>
+     <height>51</height>
     </rect>
    </property>
    <property name="frameShadow">
@@ -79,93 +55,168 @@
     <string/>
    </property>
    <property name="pixmap">
-    <pixmap>LOGO.png</pixmap>
+    <pixmap>Logo_2.png</pixmap>
    </property>
    <property name="scaledContents">
     <bool>true</bool>
    </property>
   </widget>
-  <widget class="QFrame" name="Zone_2">
+  <widget class="QTabWidget" name="Schema">
    <property name="geometry">
     <rect>
-     <x>930</x>
-     <y>510</y>
-     <width>691</width>
-     <height>361</height>
+     <x>730</x>
+     <y>90</y>
+     <width>811</width>
+     <height>491</height>
     </rect>
    </property>
-   <property name="frameShape">
-    <enum>QFrame::Shape::StyledPanel</enum>
+   <property name="font">
+    <font>
+     <bold>true</bold>
+    </font>
    </property>
-   <property name="frameShadow">
-    <enum>QFrame::Shadow::Raised</enum>
+   <property name="currentIndex">
+    <number>0</number>
    </property>
-   <widget class="QWidget" name="Spectre_xenon" native="true">
-    <property name="geometry">
-     <rect>
-      <x>10</x>
-      <y>10</y>
-      <width>671</width>
-      <height>341</height>
-     </rect>
-    </property>
+   <widget class="QWidget" name="tab">
+    <attribute name="title">
+     <string>Schéma Optique</string>
+    </attribute>
+    <widget class="QFrame" name="Zone_2">
+     <property name="geometry">
+      <rect>
+       <x>-10</x>
+       <y>-10</y>
+       <width>821</width>
+       <height>481</height>
+      </rect>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::Shape::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Raised</enum>
+     </property>
+     <widget class="QWidget" name="Schema_optique" native="true">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>-40</y>
+        <width>791</width>
+        <height>541</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <fontweight>ExtraBold</fontweight>
+       </font>
+      </property>
+     </widget>
+    </widget>
    </widget>
-  </widget>
-  <widget class="QFrame" name="Zone_3">
-   <property name="geometry">
-    <rect>
-     <x>20</x>
-     <y>100</y>
-     <width>691</width>
-     <height>361</height>
-    </rect>
-   </property>
-   <property name="frameShape">
-    <enum>QFrame::Shape::StyledPanel</enum>
-   </property>
-   <property name="frameShadow">
-    <enum>QFrame::Shadow::Raised</enum>
-   </property>
-   <widget class="QLabel" name="Titre_observation">
-    <property name="geometry">
-     <rect>
-      <x>220</x>
-      <y>0</y>
-      <width>241</width>
-      <height>41</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <pointsize>11</pointsize>
-      <bold>true</bold>
-      <underline>true</underline>
-      <kerning>true</kerning>
-     </font>
-    </property>
-    <property name="text">
-     <string>Observation en sortie du système</string>
-    </property>
+   <widget class="QWidget" name="tab_2">
+    <attribute name="title">
+     <string>Spectre du Xénon</string>
+    </attribute>
+    <widget class="QFrame" name="Zone_4">
+     <property name="geometry">
+      <rect>
+       <x>-10</x>
+       <y>-10</y>
+       <width>821</width>
+       <height>481</height>
+      </rect>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::Shape::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Raised</enum>
+     </property>
+     <widget class="QWidget" name="Spectre_xenon" native="true">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>30</y>
+        <width>781</width>
+        <height>431</height>
+       </rect>
+      </property>
+     </widget>
+    </widget>
    </widget>
-   <widget class="QPlainTextEdit" name="resultats_text">
-    <property name="geometry">
-     <rect>
-      <x>350</x>
-      <y>40</y>
-      <width>321</width>
-      <height>311</height>
-     </rect>
-    </property>
-   </widget>
-   <widget class="QPlainTextEdit" name="resultats_rayons">
-    <property name="geometry">
-     <rect>
-      <x>20</x>
-      <y>40</y>
-      <width>321</width>
-      <height>311</height>
-     </rect>
-    </property>
+   <widget class="QWidget" name="tab_3">
+    <attribute name="title">
+     <string>Observations</string>
+    </attribute>
+    <widget class="QFrame" name="Zone_3">
+     <property name="geometry">
+      <rect>
+       <x>-10</x>
+       <y>-10</y>
+       <width>821</width>
+       <height>481</height>
+      </rect>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::Shape::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Raised</enum>
+     </property>
+     <widget class="QLabel" name="Titre_observation">
+      <property name="geometry">
+       <rect>
+        <x>270</x>
+        <y>10</y>
+        <width>281</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>Calibri</family>
+        <pointsize>14</pointsize>
+        <bold>true</bold>
+        <underline>false</underline>
+        <kerning>true</kerning>
+       </font>
+      </property>
+      <property name="text">
+       <string>Observations en sortie du système</string>
+      </property>
+     </widget>
+     <widget class="QPlainTextEdit" name="resultats_text">
+      <property name="geometry">
+       <rect>
+        <x>410</x>
+        <y>60</y>
+        <width>401</width>
+        <height>401</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <bold>false</bold>
+       </font>
+      </property>
+     </widget>
+     <widget class="QPlainTextEdit" name="resultats_rayons">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>60</y>
+        <width>381</width>
+        <height>401</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <bold>false</bold>
+       </font>
+      </property>
+     </widget>
+    </widget>
    </widget>
   </widget>
  </widget>

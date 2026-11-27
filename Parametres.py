@@ -18,11 +18,11 @@ miroirs = [
 # Source
 source_width = 2.0          # Largeur de la source
 source_height = 1.0         # Hauteur de la source
-nb_positions_source = 50    # Nombre de positions de la source
+nb_positions_source = 8    # Nombre de positions de la source
 
 
 # Rayons
-nb_rayons = 4               # Nombre total de rayons lumineux simulés
+nb_rayons = 2               # Nombre total de rayons lumineux simulés
 longueur_libre = 1300       # Longueur libre de propagation (en mm)
 max_reflexions = 10         # Nombre maximal de réflexions autorisées par rayon
 epsilon = 1e-6              # Distance de décalage après une réflexion (en mm)

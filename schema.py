@@ -31,7 +31,7 @@ def dessiner_miroirs(ax):
             if abs(R) < aperture:
                 raise ValueError("Le rayon de courbure doit être supérieur à l'ouverture.")
             sag = R - np.sqrt(R**2 - u**2)
-            couleur = "darkorange"
+            couleur = "purple"
         else:
             raise ValueError(f"Type de miroir inconnu : {miroir['type']}")
         # Conversion vers les coordonnées globales
