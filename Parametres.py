@@ -1,5 +1,7 @@
+# Import bibliothèques
 import numpy as np
 import matplotlib.pyplot as plt
+
 
 # Miroirs
 miroirs = [

@@ -1,5 +1,7 @@
+# Import bibliothèques
 import numpy as np
 import matplotlib.pyplot as plt
+# Import pour Optiland
 from optiland.coordinate_system import CoordinateSystem
 from optiland.nonsequential import (NSQScene, Spectrum, ExtendedSourceConfig, IrradianceDetectorConfig, MirrorConfig)
 # Import pour l'IHM
@@ -13,7 +15,7 @@ from Fonctions_IHM import spectre_xenon, schema_optique
 from Fonctions_main import afficher_spectre_xenon, ajouter_miroirs, intersection_miroir, calcul_reflexion, tracer_rayon
 
 
-''' IHM '''
+### --- IHM --- ###
 app = QApplication([])      # Crée l'application Qt
 loader = QUiLoader()        # Crée le chargeur 
 ui_file = QFile("IHM.ui")   # Lecture du fichier .ui
@@ -25,27 +27,27 @@ if window is None:
     raise RuntimeError("Impossible de charger IHM.ui")
 
 
-''' Spectre '''
+### --- Spectre --- ###
 fig_spectre, ax_spectre, wavelengths_um, intensities, weights = afficher_spectre_xenon()
 spectre_xenon(window, "Spectre_xenon", fig_spectre)
 # Création du spectre pour optiland
 spectrum = Spectrum(wavelengths=wavelengths_um, weights=weights)
  
 
-
-''' CRÉATION DE LA SCÈNE OPTILAND '''
+### --- Création de la scène Optiland --- ###
 scene = NSQScene()
 
 
-''' Création de la source '''
+### --- Création de la source --- ###
 source_config = ExtendedSourceConfig(spectrum=spectrum, total_flux=1.0, width=p.source_width, height=p.source_height, half_angle_deg=p.angle_max)
 scene.add_source("Lampe_Xenon", CoordinateSystem(z=p.angle_max, ry=np.pi), source_config)
 
 
-''' Création des miroirs '''
+### --- Création des miroirs --- ###
 scene = ajouter_miroirs(scene, p.miroirs)
 
-''' Création du détecteur (écran) '''
+
+### --- Création du détecteur (écran) --- ###
 detecteur = IrradianceDetectorConfig(width=p.detector_width, height=p.detector_width, num_pixels_x=128, num_pixels_y=128)
 scene.add_detector("Detecteur", CoordinateSystem(z=p.detector_z, x=p.detector_x), detecteur)
 

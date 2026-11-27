@@ -1,15 +1,16 @@
+# Import bibliothèques
 import numpy as np
 import matplotlib.pyplot as plt
+# Import pour Optiland
 from optiland.coordinate_system import CoordinateSystem
 from optiland.nonsequential import (NSQScene, Spectrum, ExtendedSourceConfig, IrradianceDetectorConfig, MirrorConfig)
-from Parametres import source_width, source_height, nb_positions_source, nb_rayons, angle_max, source_z, miroirs, detector_x, detector_z, detector_width, miroirs, z_observateur, longueur_libre, max_reflexions, epsilon
-# A mettre import Parameters as p
-
+# Import dossiers .py
+import Parametres as p
 
 ''' Fonctions du code principal '''
 
+### --- Affiche le spectre mesuré de la lampe à arc xénon --- ###
 def afficher_spectre_xenon():
-    ''' Affiche le spectre mesuré de la lampe à arc xénon '''
     # Longueurs d'onde mesurées (nm)
     wavelengths_nm = np.array([
         300.35, 320.08, 340.38, 360.06, 380.29,
@@ -48,11 +49,10 @@ def afficher_spectre_xenon():
     return fig_spectre, ax_spectre, wavelengths_um, intensities, weights
 
 
-
+### --- Ajout des miroirs dans la scène Optiland --- ###
 def ajouter_miroirs(scene, miroirs):
-    ''' Ajout des miroirs dans la scène Optiland '''
     # Définit les paramètres de courbure selon le type de miroir
-    for miroir in miroirs:
+    for miroir in p.miroirs:
         if miroir["type"] == "parabole":
             conic = -1.0
             rayon = miroir["R"]
@@ -68,7 +68,7 @@ def ajouter_miroirs(scene, miroirs):
     return scene
 
 
-''' CALCUL DE L'INTERSECTION RAYON / MIROIR '''
+### --- Calcul de l'intersection rayon / miroir --- ###
 def intersection_miroir(origin, direction, miroir):
     x0, z0 = origin
     dx, dz = direction
@@ -158,7 +158,8 @@ def intersection_miroir(origin, direction, miroir):
     # Première intersection rencontrée
     return min(intersections, key=lambda p: p[0])
 
-''' CALCUL DE LA RÉFLEXION '''
+
+### --- Calcul de la réflecxion --- ###
 def calcul_reflexion(direction, normale):
 # Calcule la direction réfléchie avec la loi de Descartes.
     dx, dz = direction
@@ -170,23 +171,24 @@ def calcul_reflexion(direction, normale):
     norme = np.sqrt(dx_ref**2 + dz_ref**2)
     return (dx_ref / norme, dz_ref / norme)
 
-''' TRACER DE RAYONS '''
-def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detector_width, z_observateur=None, longueur_libre=longueur_libre, max_reflexions=max_reflexions):
+
+### --- Tracer de rayons --- ###
+def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detector_width, z_observateur=None, longueur_libre=p.longueur_libre, max_reflexions=p.max_reflexions):
 # Suit un rayon et calcule automatiquement toutes ses intersections et réflexions
     position = np.array(origine, dtype=float)
     direction = np.array(direction, dtype=float)
     nb_reflexions = 0
     dernier_miroir = None
-    compteur = {miroir["name"]: 0 for miroir in miroirs}
+    compteur = {miroir["name"]: 0 for miroir in p.miroirs}
     touche_detecteur = False
     historique_miroirs = []
     historique_points = []
     historique_directions = []
     rayons_observateur = []
-    while nb_reflexions < max_reflexions:
+    while nb_reflexions < p.max_reflexions:
         # Recherche du prochain miroir rencontré
         prochaine_intersection = None
-        for miroir in miroirs:
+        for miroir in p.miroirs:
             resultat = intersection_miroir(position, direction, miroir)
             if resultat is None:
                 continue
@@ -197,48 +199,48 @@ def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detect
         t_detecteur = None
         point_detecteur = None
         if direction[1] > 1e-12:
-            t = (detector_z - position[1]) / direction[1]
+            t = (p.detector_z - position[1]) / direction[1]
             if t > 1e-9:
                 x_det = position[0] + t * direction[0]
-                if abs(x_det - detector_x) <= detector_width / 2:
+                if abs(x_det - p.detector_x) <= p.detector_width / 2:
                     t_detecteur = t
-                    point_detecteur = (x_det, detector_z)
+                    point_detecteur = (x_det, p.detector_z)
         
         # CAS 1 : LE DÉTECTEUR EST RENCONTRÉ EN PREMIER
-        if (t_detecteur is not None and ( prochaine_intersection is None or t_detecteur < prochaine_intersection[0])):
+        if (t_detecteur is not None and (prochaine_intersection is None or t_detecteur < prochaine_intersection[0])):
             couleur = ("blue" if dernier_miroir == "Miroir convexe"
                 else "red"
             )
-            ax.plot([position[1], detector_z], [position[0], point_detecteur[0]], color=couleur, alpha=0.65, linewidth=0.8)
+            ax.plot([position[1], p.detector_z], [position[0], point_detecteur[0]], color=couleur, alpha=0.65, linewidth=0.8)
             touche_detecteur = True
             break
 
         # CAS 2 : AUCUN MIROIR NI DÉTECTEUR RENCONTRÉ
         if prochaine_intersection is None:
             couleur = "blue" if dernier_miroir == "Miroir concave" else "red"
-            if z_observateur is not None and abs(direction[1]) > 1e-12:
-                t_obs = (z_observateur - position[1]) / direction[1]
+            if p.z_observateur is not None and abs(direction[1]) > 1e-12:
+                t_obs = (p.z_observateur - position[1]) / direction[1]
                 if t_obs > 1e-9:
                     # Le rayon atteint le plan d'observation
                     point_fin = position + t_obs * direction
                     ax.plot([position[1], point_fin[1]], [position[0], point_fin[0]], color=couleur, alpha=0.65, linewidth=0.8)
                     # On conserve les rayons réfléchis par le miroir 3
-                    if dernier_miroir == miroirs[-1]["name"]:
+                    if dernier_miroir == p.miroirs[-1]["name"]:
                         rayons_observateur.append(point_fin[0])
                 else:
                     # Le rayon ne se dirige pas vers le plan d'observation :
                     # on le trace quand même sur une longueur libre
-                    point_fin = position + longueur_libre * direction
+                    point_fin = position + p.longueur_libre * direction
                     ax.plot([position[1], point_fin[1]], [position[0], point_fin[0]], color=couleur, alpha=0.65, linewidth=0.8)
             else:
-                point_fin = position + longueur_libre * direction
+                point_fin = position + p.longueur_libre * direction
                 ax.plot([position[1], point_fin[1]], [position[0], point_fin[0]],  color=couleur, alpha=0.65, linewidth=0.8)
             break
 
         # CAS 3 : LE RAYON RENCONTRE UN MIROIR
         t, point, normale, miroir = prochaine_intersection
         x_hit, z_hit = point
-        couleur = ( "purple" if dernier_miroir == "Miroir convexe" else "red")
+        couleur = ("purple" if dernier_miroir == "Miroir convexe" else "red")
         # Tracé du segment incident
         ax.plot([position[1], z_hit], [position[0], x_hit], color=couleur, alpha=0.55, linewidth=0.8)
         # Calcul de la réflexion
@@ -252,7 +254,7 @@ def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detect
         compteur[miroir["name"]] += 1
         dernier_miroir = miroir["name"]
         # Nouvelle position, légèrement décalée pour éviter de retrouver le même point
-        position = (np.array(point) + epsilon * np.array(direction_ref))
+        position = (np.array(point) + p.epsilon * np.array(direction_ref))
         direction = np.array(direction_ref)
 
     return (nb_reflexions, compteur, touche_detecteur, historique_miroirs, historique_points, historique_directions)
