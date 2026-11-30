@@ -64,7 +64,7 @@
   <widget class="QTabWidget" name="Schema">
    <property name="geometry">
     <rect>
-     <x>730</x>
+     <x>20</x>
      <y>90</y>
      <width>811</width>
      <height>491</height>
@@ -76,7 +76,7 @@
     </font>
    </property>
    <property name="currentIndex">
-    <number>2</number>
+    <number>0</number>
    </property>
    <widget class="QWidget" name="tab">
     <attribute name="title">
@@ -100,7 +100,7 @@
      <widget class="QWidget" name="Schema_optique" native="true">
       <property name="geometry">
        <rect>
-        <x>20</x>
+        <x>30</x>
         <y>-40</y>
         <width>791</width>
         <height>541</height>
@@ -186,13 +186,13 @@
        <string>Observations en sortie du système</string>
       </property>
      </widget>
-     <widget class="QPlainTextEdit" name="resultats_observation">
+     <widget class="QPlainTextEdit" name="Resultats_calculs">
       <property name="geometry">
        <rect>
-        <x>410</x>
-        <y>60</y>
-        <width>401</width>
-        <height>401</height>
+        <x>420</x>
+        <y>80</y>
+        <width>381</width>
+        <height>381</height>
        </rect>
       </property>
       <property name="font">
@@ -201,76 +201,106 @@
        </font>
       </property>
      </widget>
-     <widget class="QPlainTextEdit" name="resultats_rayons">
+     <widget class="QWidget" name="Distribution_irradiance" native="true">
       <property name="geometry">
        <rect>
         <x>20</x>
-        <y>60</y>
-        <width>381</width>
-        <height>401</height>
+        <y>80</y>
+        <width>391</width>
+        <height>381</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="Titre_observation_2">
+      <property name="geometry">
+       <rect>
+        <x>130</x>
+        <y>50</y>
+        <width>161</width>
+        <height>41</height>
        </rect>
       </property>
       <property name="font">
        <font>
-        <bold>false</bold>
+        <family>Calibri</family>
+        <pointsize>11</pointsize>
+        <bold>true</bold>
+        <underline>false</underline>
+        <kerning>true</kerning>
        </font>
+      </property>
+      <property name="text">
+       <string>Distribution d'Irradiance</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="Titre_observation_3">
+      <property name="geometry">
+       <rect>
+        <x>430</x>
+        <y>50</y>
+        <width>101</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>Calibri</family>
+        <pointsize>11</pointsize>
+        <bold>true</bold>
+        <underline>false</underline>
+        <kerning>true</kerning>
+       </font>
+      </property>
+      <property name="text">
+       <string>Taille angulaire</string>
       </property>
      </widget>
     </widget>
    </widget>
   </widget>
-  <widget class="QFrame" name="frame">
+  <widget class="QLabel" name="Logo_2">
    <property name="geometry">
     <rect>
-     <x>730</x>
-     <y>590</y>
-     <width>321</width>
-     <height>261</height>
+     <x>20</x>
+     <y>640</y>
+     <width>271</width>
+     <height>141</height>
     </rect>
    </property>
-   <property name="frameShape">
-    <enum>QFrame::Shape::StyledPanel</enum>
-   </property>
    <property name="frameShadow">
-    <enum>QFrame::Shadow::Raised</enum>
+    <enum>QFrame::Shadow::Plain</enum>
    </property>
-   <widget class="QLabel" name="Calculs">
-    <property name="geometry">
-     <rect>
-      <x>10</x>
-      <y>10</y>
-      <width>51</width>
-      <height>21</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <family>Calibri</family>
-      <pointsize>11</pointsize>
-      <bold>true</bold>
-      <underline>false</underline>
-      <kerning>true</kerning>
-     </font>
-    </property>
-    <property name="text">
-     <string>Calculs</string>
-    </property>
-   </widget>
-   <widget class="QPlainTextEdit" name="resultats_angulaires">
-    <property name="geometry">
-     <rect>
-      <x>10</x>
-      <y>40</y>
-      <width>301</width>
-      <height>211</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <bold>false</bold>
-     </font>
-    </property>
-   </widget>
+   <property name="text">
+    <string/>
+   </property>
+   <property name="pixmap">
+    <pixmap>optiland_2.png</pixmap>
+   </property>
+   <property name="scaledContents">
+    <bool>true</bool>
+   </property>
+  </widget>
+  <widget class="QLabel" name="Titre_observation_4">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>590</y>
+     <width>301</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>Calibri</family>
+     <pointsize>10</pointsize>
+     <bold>false</bold>
+     <underline>false</underline>
+     <kerning>true</kerning>
+    </font>
+   </property>
+   <property name="text">
+    <string>Simulation dévelloppée avec la bibliothèque python :</string>
+   </property>
   </widget>
  </widget>
  <resources/>

@@ -5,8 +5,6 @@ import numpy as np
 # Import pour Optiland
 from optiland.coordinate_system import CoordinateSystem
 from optiland.nonsequential import MirrorConfig
-# Import dossiers .py
-import parametres as p
 
 
 ### --- Ajout des miroirs dans la scène Optiland --- ###

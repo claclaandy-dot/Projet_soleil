@@ -132,7 +132,7 @@ def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detect
         compteur[miroir["name"]] += 1
         dernier_miroir = miroir["name"]
         # Nouvelle position, légèrement décalée pour éviter de retrouver le même point
-        position = (np.array(point) + p.epsilon * np.array(direction_ref))
+        position = (np.array(point) + epsilon * np.array(direction_ref))
         direction = np.array(direction_ref)
 
     return (nb_reflexions, compteur, touche_detecteur, historique_miroirs, historique_points, historique_directions)
