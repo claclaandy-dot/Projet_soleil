@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1628</width>
+    <width>1665</width>
     <height>919</height>
    </rect>
   </property>
@@ -49,7 +49,7 @@
      <x>20</x>
      <y>10</y>
      <width>161</width>
-     <height>51</height>
+     <height>61</height>
     </rect>
    </property>
    <property name="frameShadow">
@@ -81,7 +81,7 @@
     </font>
    </property>
    <property name="currentIndex">
-    <number>1</number>
+    <number>0</number>
    </property>
    <widget class="QWidget" name="tab">
     <attribute name="title">
@@ -164,9 +164,9 @@
      <widget class="QPlainTextEdit" name="Resultats_calculs">
       <property name="geometry">
        <rect>
-        <x>420</x>
+        <x>440</x>
         <y>80</y>
-        <width>381</width>
+        <width>361</width>
         <height>381</height>
        </rect>
       </property>
@@ -178,12 +178,12 @@
        </font>
       </property>
      </widget>
-     <widget class="QWidget" name="Distribution_irradiance" native="true">
+     <widget class="QWidget" name="Irradiance" native="true">
       <property name="geometry">
        <rect>
         <x>20</x>
         <y>80</y>
-        <width>391</width>
+        <width>411</width>
         <height>381</height>
        </rect>
       </property>
@@ -191,8 +191,8 @@
      <widget class="QLabel" name="Titre_observation_2">
       <property name="geometry">
        <rect>
-        <x>130</x>
-        <y>50</y>
+        <x>160</x>
+        <y>40</y>
         <width>161</width>
         <height>41</height>
        </rect>
@@ -213,8 +213,8 @@
      <widget class="QLabel" name="Titre_observation_3">
       <property name="geometry">
        <rect>
-        <x>430</x>
-        <y>50</y>
+        <x>580</x>
+        <y>40</y>
         <width>101</width>
         <height>41</height>
        </rect>
@@ -271,8 +271,8 @@
     <rect>
      <x>20</x>
      <y>640</y>
-     <width>271</width>
-     <height>141</height>
+     <width>431</width>
+     <height>201</height>
     </rect>
    </property>
    <property name="frameShadow">
@@ -293,16 +293,16 @@
     <rect>
      <x>20</x>
      <y>590</y>
-     <width>301</width>
+     <width>351</width>
      <height>41</height>
     </rect>
    </property>
    <property name="font">
     <font>
      <family>Calibri</family>
-     <pointsize>10</pointsize>
+     <pointsize>12</pointsize>
      <bold>false</bold>
-     <underline>false</underline>
+     <underline>true</underline>
      <kerning>true</kerning>
     </font>
    </property>

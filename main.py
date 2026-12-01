@@ -3,6 +3,7 @@
 
 # Import bibliothèques
 import numpy as np
+import matplotlib.pyplot as plt
 # Import pour Optiland
 from optiland.coordinate_system import CoordinateSystem
 from optiland.nonsequential import (NSQScene, Spectrum, ExtendedSourceConfig, IrradianceDetectorConfig)
@@ -12,7 +13,7 @@ from PySide6.QtCore import QFile
 from PySide6.QtUiTools import QUiLoader
 # Import dossiers .py
 import parametres as p
-from IHM import spectre_xenon, schema_optique, afficher_resultats
+from IHM import spectre_xenon, schema_optique, afficher_resultats, afficher_irradiance
 from simulation import afficher_spectre_xenon, tracer_rayon
 from calculs import ajouter_miroirs
 from schema import dessiner_schema_optique
@@ -54,6 +55,23 @@ scene = ajouter_miroirs(scene, p.miroirs)
 ### --- Création du détecteur (écran) --- ###
 #detecteur = IrradianceDetectorConfig(width=p.detector_width, height=p.detector_width, num_pixels_x=128, num_pixels_y=128)
 scene.add_detector("Detecteur", CoordinateSystem(z=p.detector_z, x=p.detector_x), p.detecteur)
+
+
+### --- Calcul de la distribution d'irradiance avec Optiland --- ###
+resultat_optiland = scene.trace(num_rays=200_000, max_depth=p.max_reflexions, seed=42)
+# Récupération des résultats du détecteur
+irradiance = resultat_optiland.detectors["Detecteur"]
+'''
+# Informations sur la distribution
+print("\n--- DISTRIBUTION D'IRRADIANCE ---")
+print("Nombre de rayons détectés :", irradiance.num_rays_hit)
+print("Irradiance maximale :", irradiance.irradiance.max(), "W/mm²")
+print("Flux total détecté :", irradiance.total_flux, "W")
+'''
+# Création de la figure d'irradiance
+fig_irradiance = irradiance.plot(cmap="hot")
+# Modification du titre
+fig_irradiance.axes[0].set_title("Distribution d'irradiance", fontsize=11)
 
 
 ### --- Schéma optique --- ###
@@ -119,9 +137,6 @@ for source_x in positions_x:
                 })
 
 
-### --- Schéma --- ###
-schema_optique(window, "Schema_optique", fig_schema)
-
 
 # Calcul théorique de l'image finale
 resultats_image = calculer_image_systeme(p.miroirs, p.position_image_parabolique, p.taille_image_parabolique)
@@ -139,9 +154,14 @@ angle_rad, angle_deg = calculer_angle_apparent(extremite_1, extremite_2, (p.dete
 # print(f"Angle apparent : {angle_deg:.6f} degrés")
 
 
-### --- Taille angulaire --- ###
+### --- Affichage IHM --- ###
+# Schéma
+schema_optique(window, "Schema_optique", fig_schema)
+# Taille angulaire
 texte_angles = (f"Méthode approchée : {resultats_angulaires['angle_deg']:.6f}°\n" f"Méthode géométrique : {angle_deg:.6f}°")
 afficher_resultats(window, "Resultats_calculs", texte_angles)
+# Irradiance
+afficher_irradiance(window, "Irradiance", fig_irradiance)
 
 
 window.show()

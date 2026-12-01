@@ -15,6 +15,8 @@ def afficher_graphique(window, nom_widget, figure):
     if layout is None:
         layout = QVBoxLayout(zone)
     layout.setContentsMargins(0, 0, 0, 0)
+    # Ajustement automatique des marges de la figure
+    #figure.tight_layout()
     canvas = FigureCanvasQTAgg(figure)
     canvas.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
     layout.addWidget(canvas)
@@ -25,6 +27,11 @@ def afficher_graphique(window, nom_widget, figure):
 ### --- Affichage du spectre --- ###
 def spectre_xenon(window, nom_widget, fig_spectre):
     return afficher_graphique(window, nom_widget, fig_spectre)
+
+
+# --- Affichage de la distribution d'irradiance --- ###
+def afficher_irradiance(window, nom_widget, fig_irradiance):
+    return afficher_graphique(window, nom_widget, fig_irradiance)
 
 '''
 ### --- Affichage du schéma optique --- ###
