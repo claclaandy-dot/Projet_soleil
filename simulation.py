@@ -90,7 +90,18 @@ def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detect
             ax.plot([position[1], detector_z], [position[0], point_detecteur[0]], color="blue", alpha=0.65, linewidth=0.8)
             touche_detecteur = True
             # Enregistrement de la position d'impact
-            impacts_detecteur.append({"x": x_det, "nb_reflexions": nb_reflexions, "historique_miroirs": historique_miroirs.copy()})
+            impacts_detecteur.append({"x": x_det,
+                # Position du rayon sur le détecteur
+                "point": np.array([x_det, detector_z], dtype=float),
+                # Position du point d'où le rayon est parti sur la source
+                "source_x": origine[0],
+                # Historique des réflexions
+                "nb_reflexions": nb_reflexions,
+                "historique_miroirs": historique_miroirs.copy(),
+                # Dernier point de réflexion
+                "dernier_point_reflexion": historique_points[-1].copy(),
+                # Direction du rayon après le dernier miroir
+                "direction": direction.copy()})
             break
 
         # CAS 2 : AUCUN MIROIR NI DÉTECTEUR RENCONTRÉ

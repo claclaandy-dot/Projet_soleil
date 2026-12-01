@@ -12,6 +12,7 @@
   </property>
   <property name="font">
    <font>
+    <family>Calibri</family>
     <bold>true</bold>
    </font>
   </property>
@@ -75,11 +76,12 @@
    </property>
    <property name="font">
     <font>
+     <family>Calibri</family>
      <bold>true</bold>
     </font>
    </property>
    <property name="currentIndex">
-    <number>0</number>
+    <number>1</number>
    </property>
    <widget class="QWidget" name="tab">
     <attribute name="title">
@@ -111,6 +113,7 @@
       </property>
       <property name="font">
        <font>
+        <family>Calibri</family>
         <fontweight>ExtraBold</fontweight>
        </font>
       </property>
@@ -169,6 +172,8 @@
       </property>
       <property name="font">
        <font>
+        <family>Calibri</family>
+        <pointsize>11</pointsize>
         <bold>false</bold>
        </font>
       </property>

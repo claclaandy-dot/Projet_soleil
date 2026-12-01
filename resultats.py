@@ -203,6 +203,7 @@ def calculer_extremites_image(position_image, taille_image, angle_deg):
     return extremite_1, extremite_2
 
 
+### --- Méthode géométrique --- ###
 ### --- Angle géométrique tenant compte de l'orientation de l'image --- ###
 def calculer_angle_apparent(extremite_1, extremite_2, position_detecteur):
     detecteur = np.array(position_detecteur)
@@ -219,7 +220,7 @@ def calculer_angle_apparent(extremite_1, extremite_2, position_detecteur):
     return angle_rad, angle_deg
 
 
-### --- Approximation avec une image supposée perpendiculaire à la ligne de visée --- ###
+### --- Méthode approchée : angle_rad = 2 * np.arctan(taille_image / (2 * distance)) --- ###
 ### --- Calcule la taille angulaire de l'image finale vue depuis le détecteur --- ###
 def calculer_taille_angulaire_image(position_image, taille_image, position_detecteur):
     x_image, z_image = position_image               # Position du centre de l'image en mm (x, z)
@@ -238,3 +239,4 @@ def calculer_taille_angulaire_image(position_image, taille_image, position_detec
         "angle_rad": angle_rad,
         "angle_deg": angle_deg
     }
+

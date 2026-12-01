@@ -16,7 +16,7 @@ from IHM import spectre_xenon, schema_optique, afficher_resultats
 from simulation import afficher_spectre_xenon, tracer_rayon
 from calculs import ajouter_miroirs
 from schema import dessiner_schema_optique
-from resultats import calculer_image_systeme, calculer_taille_angulaire_image, calculer_extremites_image, calculer_angle_apparent
+from resultats import calculer_image_systeme, calculer_taille_angulaire_image, calculer_extremites_image, calculer_angle_apparent 
 
 
 ### --- IHM --- ###
@@ -123,33 +123,25 @@ for source_x in positions_x:
 schema_optique(window, "Schema_optique", fig_schema)
 
 
-'''# Calcul théorique de l'image finale
+# Calcul théorique de l'image finale
 resultats_image = calculer_image_systeme(p.miroirs, p.position_image_parabolique, p.taille_image_parabolique)
 if resultats_image is not None:
     position_finale = resultats_image["position_image_finale"]
     taille_finale = resultats_image["taille_image_finale"]
+
     # Calcul de la taille angulaire depuis le détecteur
     resultats_angulaires = calculer_taille_angulaire_image(position_image=position_finale, taille_image=taille_finale, position_detecteur=(p.detector_x, p.detector_z))
-    print("\n--- TAILLE ANGULAIRE 1 ---")
-    print(f"Angle : {resultats_angulaires['angle_deg']:.6f} degrés")
+    # print("\n--- Méthode approchée ---")
+    # print(f"Angle : {resultats_angulaires['angle_deg']:.6f} degrés")
 extremite_1, extremite_2 = calculer_extremites_image(position_image=resultats_image["position_image_finale"], taille_image=resultats_image["taille_image_finale"], angle_deg=p.miroirs[-1]["angle_deg"])
 angle_rad, angle_deg = calculer_angle_apparent(extremite_1, extremite_2, (p.detector_x, p.detector_z))
-print("\n--- ANGLE APPARENT DE L'IMAGE FINALE 2 ---")
-print(f"Angle apparent : {angle_rad:.8f} rad")
-print(f"Angle apparent : {angle_deg:.6f} degrés")'''
+# print("\n--- Méthode géométrique ---")
+# print(f"Angle apparent : {angle_deg:.6f} degrés")
 
 
-rayons_detectes_valides = [
-    rayon for rayon in impacts_detecteur
-    if rayon["historique_miroirs"] == ["Miroir parabolique", "Miroir convexe", "Miroir concave"]]
-positions_detecteur_valides = np.array([rayon["x"] for rayon in rayons_detectes_valides])
-print("\n--- RAYONS VALIDES AU DÉTECTEUR ---")
-print("Nombre :", len(positions_detecteur_valides))
-print("X min :", positions_detecteur_valides.min())
-print("X max :", positions_detecteur_valides.max())
-
-
-### --- RESULTATS --- ###
+### --- Taille angulaire --- ###
+texte_angles = (f"Méthode approchée : {resultats_angulaires['angle_deg']:.6f}°\n" f"Méthode géométrique : {angle_deg:.6f}°")
+afficher_resultats(window, "Resultats_calculs", texte_angles)
 
 
 window.show()
