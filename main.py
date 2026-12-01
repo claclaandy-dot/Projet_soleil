@@ -52,8 +52,8 @@ scene = ajouter_miroirs(scene, p.miroirs)
 
 
 ### --- Création du détecteur (écran) --- ###
-detecteur = IrradianceDetectorConfig(width=p.detector_width, height=p.detector_width, num_pixels_x=128, num_pixels_y=128)
-scene.add_detector("Detecteur", CoordinateSystem(z=p.detector_z, x=p.detector_x), detecteur)
+#detecteur = IrradianceDetectorConfig(width=p.detector_width, height=p.detector_width, num_pixels_x=128, num_pixels_y=128)
+scene.add_detector("Detecteur", CoordinateSystem(z=p.detector_z, x=p.detector_x), p.detecteur)
 
 
 ### --- Schéma optique --- ###
@@ -123,7 +123,7 @@ for source_x in positions_x:
 schema_optique(window, "Schema_optique", fig_schema)
 
 
-# Calcul théorique de l'image finale
+'''# Calcul théorique de l'image finale
 resultats_image = calculer_image_systeme(p.miroirs, p.position_image_parabolique, p.taille_image_parabolique)
 if resultats_image is not None:
     position_finale = resultats_image["position_image_finale"]
@@ -136,7 +136,17 @@ extremite_1, extremite_2 = calculer_extremites_image(position_image=resultats_im
 angle_rad, angle_deg = calculer_angle_apparent(extremite_1, extremite_2, (p.detector_x, p.detector_z))
 print("\n--- ANGLE APPARENT DE L'IMAGE FINALE 2 ---")
 print(f"Angle apparent : {angle_rad:.8f} rad")
-print(f"Angle apparent : {angle_deg:.6f} degrés")
+print(f"Angle apparent : {angle_deg:.6f} degrés")'''
+
+
+rayons_detectes_valides = [
+    rayon for rayon in impacts_detecteur
+    if rayon["historique_miroirs"] == ["Miroir parabolique", "Miroir convexe", "Miroir concave"]]
+positions_detecteur_valides = np.array([rayon["x"] for rayon in rayons_detectes_valides])
+print("\n--- RAYONS VALIDES AU DÉTECTEUR ---")
+print("Nombre :", len(positions_detecteur_valides))
+print("X min :", positions_detecteur_valides.min())
+print("X max :", positions_detecteur_valides.max())
 
 
 ### --- RESULTATS --- ###

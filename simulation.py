@@ -90,12 +90,13 @@ def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detect
             ax.plot([position[1], detector_z], [position[0], point_detecteur[0]], color="blue", alpha=0.65, linewidth=0.8)
             touche_detecteur = True
             # Enregistrement de la position d'impact
-            impacts_detecteur.append(x_det)
+            impacts_detecteur.append({"x": x_det, "nb_reflexions": nb_reflexions, "historique_miroirs": historique_miroirs.copy()})
             break
 
         # CAS 2 : AUCUN MIROIR NI DÉTECTEUR RENCONTRÉ
         if prochaine_intersection is None:
-            couleur = "blue" if dernier_miroir == "Miroir concave" else "blue"
+            couleur = "white" 
+            #if dernier_miroir == "Detecteur" else "green"
             if z_observateur is not None and abs(direction[1]) > 1e-12:
                 t_obs = (z_observateur - position[1]) / direction[1]
                 if t_obs > 1e-9:
@@ -104,7 +105,7 @@ def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detect
                     ax.plot([position[1], point_fin[1]], [position[0], point_fin[0]], color=couleur, alpha=0.65, linewidth=0.8)
                     # On conserve les rayons réfléchis par le miroir 3
                     if dernier_miroir == p.miroirs[-1]["name"]:
-                        rayons_observateur.append(point_fin[0])
+                        rayons_observateur.append({"point": point_fin.copy(), "direction": direction.copy(), "source_x": origine[0]})
                 else:
                     # Le rayon ne se dirige pas vers le plan d'observation :
                     # on le trace quand même sur une longueur libre
@@ -118,7 +119,8 @@ def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detect
         # CAS 3 : LE RAYON RENCONTRE UN MIROIR
         t, point, normale, miroir = prochaine_intersection
         x_hit, z_hit = point
-        couleur = ("blue" if dernier_miroir == "Miroir convexe" else "blue")
+        couleur = ("green") 
+        #if dernier_miroir == "Miroir convexe" else "blue")
         # Tracé du segment incident
         ax.plot([position[1], z_hit], [position[0], x_hit], color=couleur, alpha=0.55, linewidth=0.8)
         # Calcul de la réflexion

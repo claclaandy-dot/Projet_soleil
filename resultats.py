@@ -160,7 +160,7 @@ def calculer_image_systeme(miroirs, position_image_initiale, taille_image_initia
         resultats.append(resultat)
         # L'image devient l'objet du miroir suivant
         position_image = (resultat["x_image"], resultat["z_image"])
-        # Vérification des résultats
+        '''# Vérification des résultats
         print(f"\n--- {miroir['name']} ---")
         print(f"Distance objet p : {p_objet:.3f} mm")
         print(f"Focale f          : {focale:.3f} mm")
@@ -181,7 +181,7 @@ def calculer_image_systeme(miroirs, position_image_initiale, taille_image_initia
         print(f"Distance image p' : {resultat['p_image']:.3f} mm")
         print(f"Angle du dernier miroir : "
             f"{miroirs[-1]['angle_deg']} degrés")
-        print("Position détecteur :", p.detector_x, p.detector_z)
+        print("Position détecteur :", p.detector_x, p.detector_z)'''
     return {
         "images_intermediaires": resultats,
         "position_image_finale": position_image,

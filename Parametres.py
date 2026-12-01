@@ -1,5 +1,7 @@
 
 
+from optiland.nonsequential import (IrradianceDetectorConfig)
+
 # Miroirs
 miroirs = [
     # Nom du miroir : Permet de l'identifier dans les calculs et les historiques de réflexions
@@ -24,7 +26,7 @@ position_image_parabolique = {"x": 0.0, "z": 5.0}    # Position de cette image d
 
 
 # Rayons
-nb_rayons = 100              # Nombre total de rayons lumineux simulés
+nb_rayons = 2              # Nombre total de rayons lumineux simulés
 longueur_libre = 1300       # Longueur libre de propagation (en mm)
 max_reflexions = 10         # Nombre maximal de réflexions autorisées par rayon
 epsilon = 1e-6              # Distance de décalage après une réflexion (en mm)
@@ -38,3 +40,4 @@ detector_z = 2000.0                  # Selon axe z (verticale)
 detector_width = 100.0               # Largeur totale du détecteur (en mm)
 D = 1300.0                           # Distance après la dernière surface (mm)
 z_observateur = miroirs[-1]["z"] + D # Définit la position Z à laquelle on récupère la position des rayons après leur dernière réflexion
+detecteur = IrradianceDetectorConfig(width=detector_width, height=detector_width, num_pixels_x=128, num_pixels_y=128)
