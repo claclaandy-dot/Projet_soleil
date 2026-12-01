@@ -16,7 +16,7 @@ from IHM import spectre_xenon, schema_optique, afficher_resultats
 from simulation import afficher_spectre_xenon, tracer_rayon
 from calculs import ajouter_miroirs
 from schema import dessiner_schema_optique
-from resultats import calculer_image_systeme, calculer_taille_angulaire_image
+from resultats import calculer_image_systeme, calculer_taille_angulaire_image, calculer_extremites_image, calculer_angle_apparent
 
 
 ### --- IHM --- ###
@@ -130,15 +130,13 @@ if resultats_image is not None:
     taille_finale = resultats_image["taille_image_finale"]
     # Calcul de la taille angulaire depuis le détecteur
     resultats_angulaires = calculer_taille_angulaire_image(position_image=position_finale, taille_image=taille_finale, position_detecteur=(p.detector_x, p.detector_z))
-    print("\n--- IMAGE FINALE ---")
-    print(f"Position X : {position_finale[0]:.3f} mm")
-    print(f"Position Z : {position_finale[1]:.3f} mm")
-    print(f"Taille : {taille_finale:.3f} mm")
-    print("\n--- TAILLE ANGULAIRE ---")
+    print("\n--- TAILLE ANGULAIRE 1 ---")
     print(f"Angle : {resultats_angulaires['angle_deg']:.6f} degrés")
-    print(f"Angle : {resultats_angulaires['angle_rad']:.6f} rad")
-else:
-    print("Impossible de calculer l'image finale.")
+extremite_1, extremite_2 = calculer_extremites_image(position_image=resultats_image["position_image_finale"], taille_image=resultats_image["taille_image_finale"], angle_deg=p.miroirs[-1]["angle_deg"])
+angle_rad, angle_deg = calculer_angle_apparent(extremite_1, extremite_2, (p.detector_x, p.detector_z))
+print("\n--- ANGLE APPARENT DE L'IMAGE FINALE 2 ---")
+print(f"Angle apparent : {angle_rad:.8f} rad")
+print(f"Angle apparent : {angle_deg:.6f} degrés")
 
 
 ### --- RESULTATS --- ###

@@ -24,7 +24,7 @@ position_image_parabolique = {"x": 0.0, "z": 5.0}    # Position de cette image d
 
 
 # Rayons
-nb_rayons = 2              # Nombre total de rayons lumineux simulés
+nb_rayons = 100              # Nombre total de rayons lumineux simulés
 longueur_libre = 1300       # Longueur libre de propagation (en mm)
 max_reflexions = 10         # Nombre maximal de réflexions autorisées par rayon
 epsilon = 1e-6              # Distance de décalage après une réflexion (en mm)

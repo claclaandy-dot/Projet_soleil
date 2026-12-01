@@ -160,6 +160,28 @@ def calculer_image_systeme(miroirs, position_image_initiale, taille_image_initia
         resultats.append(resultat)
         # L'image devient l'objet du miroir suivant
         position_image = (resultat["x_image"], resultat["z_image"])
+        # Vérification des résultats
+        print(f"\n--- {miroir['name']} ---")
+        print(f"Distance objet p : {p_objet:.3f} mm")
+        print(f"Focale f          : {focale:.3f} mm")
+        if resultat is None:
+            print("Image impossible à calculer.")
+            return None
+        print(f"Distance image p' : {resultat['p_image']:.3f} mm")
+        print(f"Grandissement     : {resultat['grandissement']:.5f}")
+        print(f"\nTaille initiale : {taille_image_initiale:.3f} mm")
+        print(f"Taille après {miroir['name']} : {taille_image:.3f} mm")
+        print(f"\n--- {miroir['name']} ---")
+        print(f"Position du miroir : X = {miroir['x']:.3f} mm, "
+            f"Z = {miroir['z']:.3f} mm")
+        print(f"Position de l'image : "
+            f"X = {resultat['x_image']:.3f} mm, "
+            f"Z = {resultat['z_image']:.3f} mm")
+        print(f"Distance objet p : {p_objet:.3f} mm")
+        print(f"Distance image p' : {resultat['p_image']:.3f} mm")
+        print(f"Angle du dernier miroir : "
+            f"{miroirs[-1]['angle_deg']} degrés")
+        print("Position détecteur :", p.detector_x, p.detector_z)
     return {
         "images_intermediaires": resultats,
         "position_image_finale": position_image,
@@ -167,11 +189,41 @@ def calculer_image_systeme(miroirs, position_image_initiale, taille_image_initia
     }
 
 
+### --- Calcule les deux extrémités de l'image dans le repère global. 
+# L'image est supposée perpendiculaire à l'axe optique du dernier miroir --- ###
+def calculer_extremites_image(position_image, taille_image, angle_deg):
+    x_centre, z_centre = position_image
+    alpha = np.radians(angle_deg)
+    # Vecteur unitaire perpendiculaire à l'axe optique
+    axe_transversal = np.array([np.cos(alpha), -np.sin(alpha)])
+    centre = np.array([x_centre, z_centre])
+    demi_taille = taille_image / 2
+    extremite_1 = centre - demi_taille * axe_transversal
+    extremite_2 = centre + demi_taille * axe_transversal
+    return extremite_1, extremite_2
+
+
+### --- Angle géométrique tenant compte de l'orientation de l'image --- ###
+def calculer_angle_apparent(extremite_1, extremite_2, position_detecteur):
+    detecteur = np.array(position_detecteur)
+    vecteur_1 = extremite_1 - detecteur
+    vecteur_2 = extremite_2 - detecteur
+    norme_1 = np.linalg.norm(vecteur_1)
+    norme_2 = np.linalg.norm(vecteur_2)
+    produit_scalaire = np.dot(vecteur_1, vecteur_2)
+    cos_angle = produit_scalaire / (norme_1 * norme_2)
+    # Protection contre les petites erreurs numériques
+    cos_angle = np.clip(cos_angle, -1.0, 1.0)
+    angle_rad = np.arccos(cos_angle)
+    angle_deg = np.degrees(angle_rad)
+    return angle_rad, angle_deg
+
+
+### --- Approximation avec une image supposée perpendiculaire à la ligne de visée --- ###
 ### --- Calcule la taille angulaire de l'image finale vue depuis le détecteur --- ###
 def calculer_taille_angulaire_image(position_image, taille_image, position_detecteur):
     x_image, z_image = position_image               # Position du centre de l'image en mm (x, z)
     x_detecteur, z_detecteur = position_detecteur   # Position du détecteur en mm
-
     # Distance entre le centre de l'image et le détecteur
     distance = np.sqrt((x_image - x_detecteur)**2 + (z_image - z_detecteur)**2)
     if distance == 0:
