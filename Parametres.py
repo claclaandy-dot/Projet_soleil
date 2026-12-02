@@ -15,7 +15,7 @@ miroirs = [
     {"name": "Miroir convexe", "type": "sphere", "z": 570.0, "x":0.0, "R": abs(-1000.0), "aperture": 150.0, "angle_deg": 17.5, "reflectance": 0.95},
     {"name": "Miroir concave", "type": "sphere", "z": -45.0, "x":-430.0, "R": 2000.0, "aperture": 200.0, "angle_deg": 17.5, "reflectance": 0.95},
 ]
-
+ 
 
 # Source
 source_width = 2.0                                     # Largeur de la source
@@ -26,7 +26,7 @@ position_image_parabolique = {"x": 0.0, "z": 5.0}    # Position de cette image d
 
 
 # Rayons
-nb_rayons = 100              # Nombre total de rayons lumineux simulés
+nb_rayons = 2              # Nombre total de rayons lumineux simulés
 longueur_libre = 1300       # Longueur libre de propagation (en mm)
 max_reflexions = 10         # Nombre maximal de réflexions autorisées par rayon
 epsilon = 1e-6              # Distance de décalage après une réflexion (en mm)

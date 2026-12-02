@@ -7,8 +7,8 @@ import matplotlib.pyplot as plt
 import parametres as p
 
 ### --- Dessin des miroirs --- ###
-def dessiner_miroirs(ax):
-    for miroir in p.miroirs:
+def dessiner_miroirs(ax, miroirs):
+    for miroir in miroirs:
         R = miroir["R"]
         z_vertex = miroir["z"]
         x_vertex = miroir.get("x", 0.0)
@@ -42,22 +42,22 @@ def dessiner_miroirs(ax):
 
 
 ### --- Dessin de la source --- ###
-def dessiner_source(ax):
-    ax.plot([p.source_z, p.source_z], [-p.source_width / 2, p.source_width / 2], color="red", linewidth=5, label="Source étendue", zorder=5)
+def dessiner_source(ax, source_width, source_z):
+    ax.plot([source_z, source_z], [-source_width / 2, source_width / 2], color="red", linewidth=5, label="Source étendue", zorder=5)
 
 
 ### --- Dessin du détecteur --- ###
-def dessiner_detecteur(ax):
-    ax.plot([p.detector_z, p.detector_z], [p.detector_x - p.detector_width / 2, p.detector_x + p.detector_width / 2], color="blue", linewidth=5, label="Détecteur")
+def dessiner_detecteur(ax, detector_x, detector_z, detector_width):
+    ax.plot([detector_z, detector_z], [detector_x - detector_width / 2, detector_x + detector_width / 2], color="blue", linewidth=5, label="Détecteur")
 
 
 ### --- Création du schéma complet --- ###
-def dessiner_schema_optique():
+def dessiner_schema_optique(miroirs, source_width, source_z, detector_x, detector_z, detector_width):
     fig, ax = plt.subplots(figsize=(12, 7), constrained_layout=True)
     # Dessin des différents éléments
-    dessiner_source(ax)
-    dessiner_miroirs(ax)
-    dessiner_detecteur(ax)
+    dessiner_source(ax, source_width, source_z)
+    dessiner_miroirs(ax, miroirs)
+    dessiner_detecteur(ax, detector_x, detector_z, detector_width)
     # Présentation du graphique
     ax.set_xlabel("Distance Z (mm)")
     ax.set_ylabel("Position X (mm)")
@@ -68,3 +68,5 @@ def dessiner_schema_optique():
     ax.legend()
     ax.set_aspect("equal", adjustable="box")
     return fig, ax
+
+

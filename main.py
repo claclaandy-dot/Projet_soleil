@@ -3,7 +3,6 @@
 
 # Import bibliothèques
 import numpy as np
-import matplotlib.pyplot as plt
 # Import pour Optiland
 from optiland.coordinate_system import CoordinateSystem
 from optiland.nonsequential import (NSQScene, Spectrum, ExtendedSourceConfig, IrradianceDetectorConfig)
@@ -12,12 +11,12 @@ from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QFile
 from PySide6.QtUiTools import QUiLoader
 # Import dossiers .py
-import parametres as p
-from IHM import spectre_xenon, schema_optique, afficher_resultats, afficher_irradiance, initialiser_parametres, initialiser_tableau_miroirs
+from IHM import spectre_xenon, schema_optique, afficher_resultats, afficher_irradiance, initialiser_parametres, initialiser_tableau_miroirs, recuperer_parametres, lancer_simulation
 from simulation import afficher_spectre_xenon, tracer_rayon
 from calculs import ajouter_miroirs
 from schema import dessiner_schema_optique
 from resultats import calculer_image_systeme, calculer_taille_angulaire_image, calculer_extremites_image, calculer_angle_apparent 
+import parametres as p
 
 
 ### --- IHM --- ###
@@ -32,6 +31,46 @@ if window is None:
     raise RuntimeError("Impossible de charger IHM.ui")
 
 
+### --- Affichage dans l'IHM --- ###
+# Paramètres
+initialiser_parametres(window)
+# Paramètres miroirs
+initialiser_tableau_miroirs(window)
+# Réccupération des paramètres modifiés dans l'IHM
+valeurs = recuperer_parametres(window)
+# Bouton du lancement de la simulation
+window.Bouton_lancer.clicked.connect(lambda: lancer_simulation(window, spectrum))
+
+
+### --- Variables locales pour modification dans l'IHM --- ###
+# Paramètres de la source
+source_width = valeurs["source_width"]
+source_height = valeurs["source_height"]
+angle_max = valeurs["angle_max"]
+source_z = valeurs["source_z"]
+nb_positions_source = valeurs["nb_positions_source"]
+# Paramètres des rayons
+nb_rayons = valeurs["nb_rayons"]
+longueur_libre = valeurs["longueur_libre"]
+max_reflexions = valeurs["max_reflexions"]
+epsilon = valeurs["epsilon"]
+# Paramètres des miroirs
+miroirs = valeurs["miroirs"]
+# Paramètres du détecteur
+detector_x = valeurs["detector_x"]
+detector_z = valeurs["detector_z"]
+detector_width = valeurs["detector_width"]
+detector_height = valeurs["detector_height"]
+pixels_x = valeurs["pixels_x"]
+pixels_y = valeurs["pixels_y"]
+# Paramètres de l'image
+taille_image = valeurs["taille_image_parabolique"]
+position_image = valeurs["position_image_parabolique"]
+D = valeurs["D"]
+# Position du plan d'observation
+z_observateur = miroirs[-1]["z"] + D
+
+
 ### --- Spectre --- ###
 fig_spectre, ax_spectre, wavelengths_um, intensities, weights = afficher_spectre_xenon()
 spectre_xenon(window, "Spectre_xenon", fig_spectre)
@@ -44,30 +83,26 @@ scene = NSQScene()
 
 
 ### --- Création de la source --- ###
-source_config = ExtendedSourceConfig(spectrum=spectrum, total_flux=1.0, width=p.source_width, height=p.source_height, half_angle_deg=p.angle_max)
-scene.add_source("Lampe_Xenon", CoordinateSystem(z=p.angle_max, ry=np.pi), source_config)
+source_config = ExtendedSourceConfig(spectrum=spectrum, total_flux=1.0, width=source_width, height=source_height, half_angle_deg=angle_max)
+# scene.add_source("Lampe_Xenon", CoordinateSystem(z=angle_max, ry=np.pi), source_config)
+scene.add_source("Lampe_Xenon", CoordinateSystem(z=source_z, ry=np.pi), source_config)
 
 
 ### --- Création des miroirs --- ###
-scene = ajouter_miroirs(scene, p.miroirs)
+scene = ajouter_miroirs(scene, miroirs)
 
 
 ### --- Création du détecteur (écran) --- ###
-#detecteur = IrradianceDetectorConfig(width=p.detector_width, height=p.detector_width, num_pixels_x=128, num_pixels_y=128)
-scene.add_detector("Detecteur", CoordinateSystem(z=p.detector_z, x=p.detector_x), p.detecteur)
+detecteur = IrradianceDetectorConfig(width=detector_width, height=detector_width, num_pixels_x=pixels_x, num_pixels_y=pixels_y)
+scene.add_detector("Detecteur", CoordinateSystem(z=detector_z, x=detector_x), detecteur)
 
 
 ### --- Calcul de la distribution d'irradiance avec Optiland --- ###
-resultat_optiland = scene.trace(num_rays=200_000, max_depth=p.max_reflexions, seed=42)
+resultat_optiland = scene.trace(num_rays=200_000, max_depth=max_reflexions, seed=42)
 # Récupération des résultats du détecteur
 irradiance = resultat_optiland.detectors["Detecteur"]
-'''
-# Informations sur la distribution
-print("\n--- DISTRIBUTION D'IRRADIANCE ---")
-print("Nombre de rayons détectés :", irradiance.num_rays_hit)
-print("Irradiance maximale :", irradiance.irradiance.max(), "W/mm²")
-print("Flux total détecté :", irradiance.total_flux, "W")
-'''
+
+
 # Création de la figure d'irradiance
 fig_irradiance = irradiance.plot(cmap="hot")
 # Modification du titre
@@ -75,17 +110,17 @@ fig_irradiance.axes[0].set_title("Distribution d'irradiance", fontsize=11)
 
 
 ### --- Schéma optique --- ###
-fig_schema, ax_schema = dessiner_schema_optique()
+fig_schema, ax_schema = dessiner_schema_optique(miroirs=miroirs, source_width=source_width, source_z=source_z, detector_x=detector_x, detector_z=detector_z, detector_width=detector_width)
 
 
 ### --- Traçage des rayons optiques --- ###
 # Positions de départ des rayons sur la source
-positions_x = np.linspace(-p.source_width / 2, p.source_width / 2, p.nb_positions_source)
+positions_x = np.linspace(-source_width / 2, source_width / 2, nb_positions_source)
 # Angles de départ des rayons
-angles = np.linspace(-p.angle_max, p.angle_max, p.nb_rayons)
+angles = np.linspace(-angle_max, angle_max, nb_rayons)
 # Initialisation des compteurs
 nombre_rayons = 0
-nombre_reflexions = {miroir["name"]: 0 for miroir in p.miroirs}
+nombre_reflexions = {miroir["name"]: 0 for miroir in miroirs}
 nombre_detecteur = 0
 nombre_rayons_valides = 0
 # Liste des rayons atteignant le plan d'observation
@@ -93,7 +128,7 @@ rayons_observateur = []
 # Historiques des rayons après chaque miroir
 historiques_par_miroir = {
     miroir["name"]: []
-    for miroir in p.miroirs
+    for miroir in miroirs
 }
 rayons_parcours_complet = []
 impacts_detecteur = []
@@ -108,15 +143,18 @@ for source_x in positions_x:
             # Traçage du rayon
             (nb_reflexions, compteur, touche_detecteur, historique_miroirs, historique_points, historique_directions) = tracer_rayon(
                 ax=ax_schema,
-                origine=(source_x, p.source_z),
+                origine=(source_x, source_z),
                 direction=direction,
-                miroirs=p.miroirs,
-                detector_z=p.detector_z,
-                detector_x=p.detector_x,
-                detector_width=p.detector_width,
-                z_observateur=p.z_observateur,
+                miroirs=miroirs,
+                detector_z=detector_z,
+                detector_x=detector_x,
+                detector_width=detector_width,
+                z_observateur=z_observateur,
                 rayons_observateur=rayons_observateur,
-                impacts_detecteur=impacts_detecteur
+                impacts_detecteur=impacts_detecteur,
+                longueur_libre=longueur_libre,
+                max_reflexions=max_reflexions,
+                epsilon=epsilon
             )
             # Enregistrement des positions et directions après réflexion
             for nom, point, direction_ref in zip(historique_miroirs, historique_points, historique_directions):
@@ -128,7 +166,7 @@ for source_x in positions_x:
             if touche_detecteur:
                 nombre_detecteur += 1
             # Vérification du parcours optique complet
-            if historique_miroirs == ["Miroir parabolique", "Miroir convexe", "Miroir concave"]:
+            if historique_miroirs == [miroir["name"] for miroir in miroirs]:
                 nombre_rayons_valides += 1
                 rayons_parcours_complet.append({
                     "point": historique_points[-1].copy(),
@@ -137,35 +175,30 @@ for source_x in positions_x:
                 })
 
 
-
 # Calcul théorique de l'image finale
-resultats_image = calculer_image_systeme(p.miroirs, p.position_image_parabolique, p.taille_image_parabolique)
+resultats_image = calculer_image_systeme(miroirs, position_image, taille_image)
 if resultats_image is not None:
     position_finale = resultats_image["position_image_finale"]
     taille_finale = resultats_image["taille_image_finale"]
-
-    # Calcul de la taille angulaire depuis le détecteur
-    resultats_angulaires = calculer_taille_angulaire_image(position_image=position_finale, taille_image=taille_finale, position_detecteur=(p.detector_x, p.detector_z))
-    # print("\n--- Méthode approchée ---")
-    # print(f"Angle : {resultats_angulaires['angle_deg']:.6f} degrés")
-extremite_1, extremite_2 = calculer_extremites_image(position_image=resultats_image["position_image_finale"], taille_image=resultats_image["taille_image_finale"], angle_deg=p.miroirs[-1]["angle_deg"])
-angle_rad, angle_deg = calculer_angle_apparent(extremite_1, extremite_2, (p.detector_x, p.detector_z))
-# print("\n--- Méthode géométrique ---")
-# print(f"Angle apparent : {angle_deg:.6f} degrés")
+    # Calcul de la taille angulaire approchée
+    resultats_angulaires = calculer_taille_angulaire_image(position_image=position_finale, taille_image=taille_finale, position_detecteur=(detector_x, detector_z))
+    # Calcul des extrémités de l'image
+    extremite_1, extremite_2 = calculer_extremites_image(position_image=position_finale, taille_image=taille_finale, angle_deg=miroirs[-1]["angle_deg"])
+    # Calcul de l'angle apparent géométrique
+    angle_rad, angle_deg = calculer_angle_apparent(extremite_1, extremite_2, (detector_x, detector_z))
+    texte_angles = (f"Méthode approchée : {resultats_angulaires['angle_deg']:.6f}°\n" 
+    f"Méthode géométrique : {angle_deg:.6f}°")
+else:
+    texte_angles = "Impossible de calculer l'image finale."
 
 
 ### --- Affichage IHM --- ###
 # Schéma
 schema_optique(window, "Schema_optique", fig_schema)
 # Taille angulaire
-texte_angles = (f"Méthode approchée : {resultats_angulaires['angle_deg']:.6f}°\n" f"Méthode géométrique : {angle_deg:.6f}°")
 afficher_resultats(window, "Resultats_calculs", texte_angles)
 # Irradiance
 afficher_irradiance(window, "Irradiance", fig_irradiance)
-# Paramètres
-initialiser_parametres(window)
-# Paramètres miroirs
-initialiser_tableau_miroirs(window)
 
 
 window.show()

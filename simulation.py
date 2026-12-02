@@ -4,7 +4,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
 # Import dossiers .py
-import parametres as p
 from calculs import intersection_miroir, calcul_reflexion
 
 
@@ -48,7 +47,7 @@ def afficher_spectre_xenon():
 
 
 ### --- Tracer et suivi de rayons --- ###
-def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detector_width, z_observateur=None, longueur_libre=p.longueur_libre, max_reflexions=p.max_reflexions, epsilon=p.epsilon, rayons_observateur=None, impacts_detecteur=None):
+def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detector_width, z_observateur=None, longueur_libre=1300, max_reflexions=10, epsilon=1e-6, rayons_observateur=None, impacts_detecteur=None):
 # Suit un rayon et calcule automatiquement toutes ses intersections et réflexions
     position = np.array(origine, dtype=float)
     direction = np.array(direction, dtype=float)
@@ -99,7 +98,7 @@ def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detect
                 "nb_reflexions": nb_reflexions,
                 "historique_miroirs": historique_miroirs.copy(),
                 # Dernier point de réflexion
-                "dernier_point_reflexion": historique_points[-1].copy(),
+                "dernier_point_reflexion": (historique_points[-1].copy() if historique_points else None),
                 # Direction du rayon après le dernier miroir
                 "direction": direction.copy()})
             break
@@ -115,7 +114,7 @@ def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detect
                     point_fin = position + t_obs * direction
                     ax.plot([position[1], point_fin[1]], [position[0], point_fin[0]], color=couleur, alpha=0.65, linewidth=0.8)
                     # On conserve les rayons réfléchis par le miroir 3
-                    if dernier_miroir == p.miroirs[-1]["name"]:
+                    if dernier_miroir == miroirs[-1]["name"]:
                         rayons_observateur.append({"point": point_fin.copy(), "direction": direction.copy(), "source_x": origine[0]})
                 else:
                     # Le rayon ne se dirige pas vers le plan d'observation :
