@@ -13,7 +13,7 @@ from PySide6.QtCore import QFile
 from PySide6.QtUiTools import QUiLoader
 # Import dossiers .py
 import parametres as p
-from IHM import spectre_xenon, schema_optique, afficher_resultats, afficher_irradiance
+from IHM import spectre_xenon, schema_optique, afficher_resultats, afficher_irradiance, initialiser_parametres, initialiser_tableau_miroirs
 from simulation import afficher_spectre_xenon, tracer_rayon
 from calculs import ajouter_miroirs
 from schema import dessiner_schema_optique
@@ -162,6 +162,10 @@ texte_angles = (f"Méthode approchée : {resultats_angulaires['angle_deg']:.6f}�
 afficher_resultats(window, "Resultats_calculs", texte_angles)
 # Irradiance
 afficher_irradiance(window, "Irradiance", fig_irradiance)
+# Paramètres
+initialiser_parametres(window)
+# Paramètres miroirs
+initialiser_tableau_miroirs(window)
 
 
 window.show()

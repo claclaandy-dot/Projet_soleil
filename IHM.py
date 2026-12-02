@@ -1,8 +1,10 @@
 
 
 # Import pour l'IHM
-from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout, QWidget, QSizePolicy, QPlainTextEdit, QPushButton
+from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout, QWidget, QSizePolicy, QPlainTextEdit, QPushButton, QDoubleSpinBox, QSpinBox, QTableWidget, QTableWidgetItem, QComboBox, QHeaderView
 from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QDoubleSpinBox, QSpinBox
+import parametres as p
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 
 
@@ -140,3 +142,69 @@ def afficher_resultats(window, nom_widget, texte):
         raise RuntimeError(f"Widget '{nom_widget}' introuvable dans IHM.ui")
     zone.setReadOnly(True)
     zone.setPlainText(texte)
+
+
+### --- Remplissage des paramètres automatique dans l'IHM --- ###
+def initialiser_parametres(window):
+    # Paramètres de la source
+    valeurs = {
+        "Source_largeur": p.source_width,
+        "Source_hauteur": p.source_height,
+        "Source_divergence": p.angle_max,
+        "Source_position_z": p.source_z,
+        "Source_nb_positions": p.nb_positions_source,
+        # Paramètres des rayons
+        "Rayons_nombre": p.nb_rayons,
+        "Rayons_longueur": p.longueur_libre,
+        "Rayons_reflexions": p.max_reflexions,
+        "Rayons_epsilon": p.epsilon,
+        # Paramètres du détecteur
+        "Detecteur_x": p.detector_x,
+        "Detecteur_z": p.detector_z,
+        "Detecteur_largeur": p.detector_width,
+        "Detecteur_hauteur": p.detector_width,
+        "Detecteur_pixels_x": 128,
+        "Detecteur_pixels_y": 128,
+        # Paramètres de l'image
+        "Image_taille": p.taille_image_parabolique,
+        "Image_x": p.position_image_parabolique["x"],
+        "Image_z": p.position_image_parabolique["z"],
+        "Image_distance_D": p.D,
+    }
+    # Remplissage automatique des widgets
+    for nom_widget, valeur in valeurs.items():
+        widget = window.findChild(QDoubleSpinBox, nom_widget)
+        if widget is None:
+            widget = window.findChild(QSpinBox, nom_widget)
+        if widget is None:
+            raise RuntimeError(f"Widget '{nom_widget}' introuvable dans l'interface.")
+        widget.setValue(valeur)
+
+
+### --- Remplissage des paramètres des miroirs automatique dans l'IHM --- ###
+def initialiser_tableau_miroirs(window):
+    # Récupération du tableau dans l'interface
+    tableau = window.findChild(QTableWidget, "Tableau_miroirs")
+    if tableau is None:
+        raise RuntimeError("Tableau_miroirs introuvable dans IHM.ui")
+    # En-têtes
+    colonnes = [miroir["name"] for miroir in p.miroirs]
+    lignes = ["Type", "Position X", "Position Z", "Rayon R", "Ouverture", "Angle (°)", "Réflectance"]
+    tableau.setColumnCount(len(p.miroirs))
+    tableau.setRowCount(len(lignes))
+    tableau.setHorizontalHeaderLabels(colonnes)
+    tableau.setVerticalHeaderLabels(lignes)
+    # Ajustement automatique des colonnes
+    tableau.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+    # Remplissage des cellules
+    for colonne, miroir in enumerate(p.miroirs):
+        # Type de miroir : liste déroulante
+        combo_type = QComboBox()
+        combo_type.addItems(["parabole", "sphere"])
+        combo_type.setCurrentText(miroir["type"])
+        tableau.setCellWidget(0, colonne, combo_type)
+        # Autres paramètres
+        valeurs = [miroir["x"], miroir["z"], miroir["R"], miroir["aperture"], miroir["angle_deg"], miroir["reflectance"]]
+        for ligne, valeur in enumerate(valeurs, start=1):
+            cellule = QTableWidgetItem(str(valeur))
+            tableau.setItem(ligne, colonne, cellule)

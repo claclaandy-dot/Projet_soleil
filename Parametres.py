@@ -37,7 +37,7 @@ source_z = 0.0              # Placement de la source
 # Détecteur
 detector_x = -430.0                  # Selon axe x (horizontale)
 detector_z = 2000.0                  # Selon axe z (verticale)
-detector_width = 1000.0               # Largeur totale du détecteur (en mm)
+detector_width = 300.0               # Largeur totale du détecteur (en mm)
 D = 1300.0                           # Distance après la dernière surface (mm)
 z_observateur = miroirs[-1]["z"] + D # Définit la position Z à laquelle on récupère la position des rayons après leur dernière réflexion
 detecteur = IrradianceDetectorConfig(width=detector_width, height=detector_width, num_pixels_x=128, num_pixels_y=128)
