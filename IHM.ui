@@ -164,9 +164,9 @@
      <widget class="QPlainTextEdit" name="Resultats_calculs">
       <property name="geometry">
        <rect>
-        <x>440</x>
+        <x>450</x>
         <y>80</y>
-        <width>361</width>
+        <width>351</width>
         <height>381</height>
        </rect>
       </property>
@@ -183,7 +183,7 @@
        <rect>
         <x>20</x>
         <y>80</y>
-        <width>411</width>
+        <width>421</width>
         <height>381</height>
        </rect>
       </property>
@@ -493,6 +493,9 @@
        <width>92</width>
        <height>26</height>
       </rect>
+     </property>
+     <property name="maximum">
+      <double>10000.000000000000000</double>
      </property>
      <property name="value">
       <double>8.000000000000000</double>
@@ -1200,10 +1203,10 @@
   <widget class="QPushButton" name="Bouton_lancer">
    <property name="geometry">
     <rect>
-     <x>950</x>
+     <x>990</x>
      <y>590</y>
      <width>121</width>
-     <height>26</height>
+     <height>51</height>
     </rect>
    </property>
    <property name="text">
@@ -1213,10 +1216,10 @@
   <widget class="QPushButton" name="Bouton_reinitialiser">
    <property name="geometry">
     <rect>
-     <x>1080</x>
+     <x>1120</x>
      <y>590</y>
      <width>151</width>
-     <height>26</height>
+     <height>51</height>
     </rect>
    </property>
    <property name="text">
