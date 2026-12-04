@@ -68,5 +68,3 @@ def dessiner_schema_optique(miroirs, source_width, source_z, detector_x, detecto
     ax.legend()
     ax.set_aspect("equal", adjustable="box")
     return fig, ax
-
-

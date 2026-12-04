@@ -2,6 +2,7 @@
 
 # Import bibliothèques
 import numpy as np
+import matplotlib.pyplot as plt
 # Import pour l'IHM
 from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout, QWidget, QSizePolicy, QPlainTextEdit, QPushButton, QDoubleSpinBox, QSpinBox, QTableWidget, QTableWidgetItem, QComboBox, QHeaderView
 from PySide6.QtCore import Qt
@@ -52,6 +53,36 @@ def spectre_xenon(window, nom_widget, fig_spectre):
 # --- Affichage de la distribution d'irradiance --- ###
 def afficher_irradiance(window, nom_widget, fig_irradiance):
     return afficher_graphique(window, nom_widget, fig_irradiance)
+
+
+def calcul_spot_diagram(impacts_detecteur, detector_width):
+    fig, ax = plt.subplots(figsize=(6, 6))
+    if not impacts_detecteur:
+        ax.set_title("Aucun impact sur le détecteur")
+        return fig
+    # Extraction des positions horizontales
+    x = np.array([impact["x"] for impact in impacts_detecteur])
+    # Tous les impacts sont dans le même plan
+    # On représente leur dispersion autour de l'axe optique
+    y = np.zeros(len(x))
+    # Affichage des impacts
+    ax.scatter(x, y, s=12, color="blue", alpha=0.6)
+    # Axe optique
+    ax.axvline(0, color="red", linestyle="--", label="Axe optique")
+    ax.set_title("Spot Diagram sur le détecteur")
+    ax.set_xlabel("Position X (mm)")
+    ax.set_ylabel("Dispersion des impacts")
+    ax.set_xlim(-detector_width / 2, detector_width / 2)
+    ax.set_ylim(-1, 1)
+    ax.set_yticks([])
+    ax.grid(True, axis="x")
+    ax.legend()
+    fig.tight_layout()
+    return fig
+
+# --- Affichage du spot diagram --- ###
+def afficher_spot_diagram(window, nom_widget, fig_spot):
+    afficher_graphique(window, "Spot_diagram", fig_spot)
 
 '''
 ### --- Affichage du schéma optique --- ###

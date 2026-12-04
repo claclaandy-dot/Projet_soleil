@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1665</width>
+    <width>1802</width>
     <height>919</height>
    </rect>
   </property>
@@ -70,7 +70,7 @@
     <rect>
      <x>20</x>
      <y>90</y>
-     <width>811</width>
+     <width>1061</width>
      <height>491</height>
     </rect>
    </property>
@@ -92,7 +92,7 @@
       <rect>
        <x>-10</x>
        <y>-10</y>
-       <width>821</width>
+       <width>1071</width>
        <height>481</height>
       </rect>
      </property>
@@ -107,7 +107,7 @@
        <rect>
         <x>30</x>
         <y>10</y>
-        <width>781</width>
+        <width>1021</width>
         <height>461</height>
        </rect>
       </property>
@@ -129,7 +129,7 @@
       <rect>
        <x>-10</x>
        <y>-10</y>
-       <width>821</width>
+       <width>1071</width>
        <height>481</height>
       </rect>
      </property>
@@ -142,7 +142,7 @@
      <widget class="QLabel" name="Titre_observation">
       <property name="geometry">
        <rect>
-        <x>270</x>
+        <x>420</x>
         <y>10</y>
         <width>281</width>
         <height>41</height>
@@ -161,29 +161,12 @@
        <string>Observations en sortie du système</string>
       </property>
      </widget>
-     <widget class="QPlainTextEdit" name="Resultats_calculs">
-      <property name="geometry">
-       <rect>
-        <x>450</x>
-        <y>80</y>
-        <width>351</width>
-        <height>381</height>
-       </rect>
-      </property>
-      <property name="font">
-       <font>
-        <family>Calibri</family>
-        <pointsize>11</pointsize>
-        <bold>false</bold>
-       </font>
-      </property>
-     </widget>
      <widget class="QWidget" name="Irradiance" native="true">
       <property name="geometry">
        <rect>
         <x>20</x>
         <y>80</y>
-        <width>421</width>
+        <width>511</width>
         <height>381</height>
        </rect>
       </property>
@@ -210,10 +193,20 @@
        <string>Distribution d'Irradiance</string>
       </property>
      </widget>
-     <widget class="QLabel" name="Titre_observation_3">
+     <widget class="QWidget" name="Spot_diagram" native="true">
       <property name="geometry">
        <rect>
-        <x>580</x>
+        <x>560</x>
+        <y>80</y>
+        <width>491</width>
+        <height>381</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="Titre_observation_21">
+      <property name="geometry">
+       <rect>
+        <x>770</x>
         <y>40</y>
         <width>101</width>
         <height>41</height>
@@ -229,7 +222,7 @@
        </font>
       </property>
       <property name="text">
-       <string>Taille angulaire</string>
+       <string>Spot diagrame</string>
       </property>
      </widget>
     </widget>
@@ -243,7 +236,7 @@
       <rect>
        <x>-10</x>
        <y>-10</y>
-       <width>821</width>
+       <width>1071</width>
        <height>481</height>
       </rect>
      </property>
@@ -258,7 +251,7 @@
        <rect>
         <x>20</x>
         <y>30</y>
-        <width>781</width>
+        <width>1031</width>
         <height>431</height>
        </rect>
       </property>
@@ -313,7 +306,7 @@
   <widget class="QTabWidget" name="Configuration">
    <property name="geometry">
     <rect>
-     <x>920</x>
+     <x>1360</x>
      <y>110</y>
      <width>421</width>
      <height>471</height>
@@ -1203,7 +1196,7 @@
   <widget class="QPushButton" name="Bouton_lancer">
    <property name="geometry">
     <rect>
-     <x>990</x>
+     <x>1430</x>
      <y>590</y>
      <width>121</width>
      <height>51</height>
@@ -1216,7 +1209,7 @@
   <widget class="QPushButton" name="Bouton_reinitialiser">
    <property name="geometry">
     <rect>
-     <x>1120</x>
+     <x>1560</x>
      <y>590</y>
      <width>151</width>
      <height>51</height>
@@ -1224,6 +1217,45 @@
    </property>
    <property name="text">
     <string>Réinitialiser les paramètres</string>
+   </property>
+  </widget>
+  <widget class="QPlainTextEdit" name="Resultats_calculs">
+   <property name="geometry">
+    <rect>
+     <x>1090</x>
+     <y>170</y>
+     <width>241</width>
+     <height>71</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>Calibri</family>
+     <pointsize>11</pointsize>
+     <bold>false</bold>
+    </font>
+   </property>
+  </widget>
+  <widget class="QLabel" name="Titre_observation_3">
+   <property name="geometry">
+    <rect>
+     <x>1090</x>
+     <y>130</y>
+     <width>241</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>Calibri</family>
+     <pointsize>11</pointsize>
+     <bold>true</bold>
+     <underline>false</underline>
+     <kerning>true</kerning>
+    </font>
+   </property>
+   <property name="text">
+    <string>Résultat du calcul de la taille angulaire</string>
    </property>
   </widget>
  </widget>

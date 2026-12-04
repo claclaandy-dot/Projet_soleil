@@ -2,6 +2,7 @@
 
 # Import bibliothèques
 import numpy as np
+import matplotlib.pyplot as plt
 import parametres as p
 
 '''
@@ -239,4 +240,3 @@ def calculer_taille_angulaire_image(position_image, taille_image, position_detec
         "angle_rad": angle_rad,
         "angle_deg": angle_deg
     }
-
