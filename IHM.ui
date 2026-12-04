@@ -81,7 +81,7 @@
     </font>
    </property>
    <property name="currentIndex">
-    <number>0</number>
+    <number>1</number>
    </property>
    <widget class="QWidget" name="tab">
     <attribute name="title">
@@ -202,6 +202,31 @@
         <height>381</height>
        </rect>
       </property>
+      <widget class="QComboBox" name="Spot_axe_vue">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>10</y>
+         <width>111</width>
+         <height>26</height>
+        </rect>
+       </property>
+       <item>
+        <property name="text">
+         <string>Vue suivant Z</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Vue suivant X</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Vue suivant Y</string>
+        </property>
+       </item>
+      </widget>
      </widget>
      <widget class="QLabel" name="Titre_observation_21">
       <property name="geometry">

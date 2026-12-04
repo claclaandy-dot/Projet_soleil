@@ -84,6 +84,7 @@ def calcul_spot_diagram(impacts_detecteur, detector_width):
 def afficher_spot_diagram(window, nom_widget, fig_spot):
     afficher_graphique(window, "Spot_diagram", fig_spot)
 
+
 '''
 ### --- Affichage du schéma optique --- ###
 def schema_optique(window, nom_widget, fig_schema):
