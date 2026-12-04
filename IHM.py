@@ -88,6 +88,23 @@ def calcul_spot_diagram(impacts_detecteur, detector_width, mode="Dispersion hori
     fig.tight_layout()
     return fig
 
+def calcul_spot_diagram_optiland(irradiance):
+    fig, ax = plt.subplots(figsize=(6, 6))
+    # Récupération de la carte d'irradiance
+    donnees = np.asarray(irradiance.irradiance)
+    # Coordonnées du détecteur
+    x = irradiance.x_coords
+    y = irradiance.y_coords
+    # Affichage de la répartition du faisceau
+    image = ax.imshow(donnees, origin="lower", cmap="Reds", aspect="equal", extent=[x[0], x[-1], y[0], y[-1]])
+    ax.set_title("Spot Diagram")
+    ax.set_xlabel("Position X (mm)")
+    ax.set_ylabel("Position Y (mm)")
+    fig.colorbar(image, ax=ax, label="Irradiance (W/mm²)")
+    fig.set_size_inches(4, 6)
+    fig.tight_layout()
+    return fig
+
 # --- Affichage du spot diagram --- ###
 def afficher_spot_diagram(window, nom_widget, fig_spot):
     afficher_graphique(window, "Spot_diagram", fig_spot)

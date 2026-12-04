@@ -12,7 +12,7 @@ miroirs = [
     # aperture : Demi-ouverture du miroir (en mm)
     # angle_deg : Angle de rotation du miroir (en degrés)
     {"name": "Miroir parabolique", "type": "parabole", "z": -20.0, "x":0.0, "R": 40.0, "aperture": 5.0, "angle_deg": 0.0, "reflectance": 0.95},
-    {"name": "Miroir convexe", "type": "sphere", "z": 570.0, "x":0.0, "R": abs(-1000.0), "aperture": 150.0, "angle_deg": 17.5, "reflectance": 0.95},
+    {"name": "Miroir convexe", "type": "sphere", "z": 570.0, "x":0.0, "R": abs(-1000.0), "aperture": 200.0, "angle_deg": 17.5, "reflectance": 0.95},
     {"name": "Miroir concave", "type": "sphere", "z": -45.0, "x":-430.0, "R": 2000.0, "aperture": 200.0, "angle_deg": 17.5, "reflectance": 0.95},
 ]
  

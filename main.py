@@ -5,13 +5,13 @@
 import numpy as np
 # Import pour Optiland
 from optiland.coordinate_system import CoordinateSystem
-from optiland.nonsequential import (NSQScene, Spectrum, ExtendedSourceConfig, IrradianceDetectorConfig)
+from optiland.nonsequential import (NSQScene, Spectrum, ExtendedSourceConfig, IrradianceDetectorConfig, RayDatabaseConfig)
 # Import pour l'IHM
 from PySide6.QtWidgets import QApplication, QMessageBox
 from PySide6.QtCore import QFile, Qt
 from PySide6.QtUiTools import QUiLoader
 # Import dossiers .py
-from IHM import spectre_xenon, schema_optique, afficher_resultats, afficher_irradiance, initialiser_parametres, initialiser_tableau_miroirs, recuperer_parametres, calcul_spot_diagram, afficher_spot_diagram
+from IHM import spectre_xenon, schema_optique, afficher_resultats, afficher_irradiance, initialiser_parametres, initialiser_tableau_miroirs, recuperer_parametres, calcul_spot_diagram, afficher_spot_diagram, calcul_spot_diagram_optiland
 from simulation import afficher_spectre_xenon, tracer_rayon
 from calculs import ajouter_miroirs
 from schema import dessiner_schema_optique
@@ -77,7 +77,7 @@ def lancer_simulation(window, spectrum):
         # Récupération des résultats du détecteur
         irradiance = resultat_optiland.detectors["Detecteur"]
         # Création de la figure d'irradiance
-        fig_irradiance = irradiance.plot(cmap="Set3")
+        fig_irradiance = irradiance.plot(cmap="gist_rainbow")
         ax = fig_irradiance.axes[0]
         ax.set_title("Distribution d'irradiance", fontsize=11)
         ax.set_xlabel("Position X (mm)")
@@ -171,15 +171,17 @@ def lancer_simulation(window, spectrum):
         afficher_resultats(window, "Resultats_calculs", texte_angles)
         # Irradiance
         afficher_irradiance(window, "Irradiance", fig_irradiance)
-        # Spot diagrame
-        # Récupération du mode choisi dans l'IHM
-        mode_spot = window.Spot_mode.currentText()
-        # Création du Spot Diagram
-        fig_spot = calcul_spot_diagram(impacts_detecteur, detector_width, mode_spot)
+        # Spot diagram
+        # Création du Spot Diagram X-Y avec Optiland
+        fig_spot = calcul_spot_diagram_optiland(irradiance)
         # Affichage dans l'onglet Spot Diagram
         afficher_spot_diagram(window, "Spot_diagram", fig_spot)
-        
-        print("Simulation terminée !")
+        # Récupération du mode choisi dans l'IHM
+        # mode_spot = window.Spot_mode.currentText()
+        # Création du Spot Diagram
+        # fig_spot = calcul_spot_diagram(impacts_detecteur, detector_width, mode_spot)
+        # Affichage dans l'onglet Spot Diagram
+        # afficher_spot_diagram(window, "Spot_diagram", fig_spot)
 
     finally:
         progression.close()
@@ -213,36 +215,6 @@ spectrum = Spectrum(wavelengths=wavelengths_um, weights=weights)
 
 
 # Bouton du lancement de la simulation
-window.Bouton_lancer.setStyleSheet("""
-    QPushButton {
-        background-color: #28A745;
-        color: white;
-        font-weight: bold;
-        border-radius: 6px;
-        padding: 8px;
-    }
-    QPushButton:hover {
-        background-color: #218838;
-    }
-    QPushButton:pressed {
-        background-color: #1E7E34;
-    }
-""")
-window.Bouton_reinitialiser.setStyleSheet("""
-    QPushButton {
-        background-color: #6C757D;
-        color: white;
-        font-weight: bold;
-        border-radius: 6px;
-        padding: 8px;
-    }
-    QPushButton:hover {
-        background-color: #5A6268;
-    }
-    QPushButton:pressed {
-        background-color: #495057;
-    }
-""")
 window.Bouton_lancer.clicked.connect(lambda: lancer_simulation(window, spectrum))
 window.Bouton_reinitialiser.clicked.connect(lambda: reinitialiser_parametres(window))
 
