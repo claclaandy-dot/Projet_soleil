@@ -88,19 +88,25 @@ def calcul_spot_diagram(impacts_detecteur, detector_width, mode="Dispersion hori
     fig.tight_layout()
     return fig
 
-def calcul_spot_diagram_optiland(irradiance):
+def calcul_spot_diagram_optiland(rayons_spot, detector_x, detector_width, detector_height):
     fig, ax = plt.subplots(figsize=(6, 6))
-    # Récupération de la carte d'irradiance
-    donnees = np.asarray(irradiance.irradiance)
-    # Coordonnées du détecteur
-    x = irradiance.x_coords
-    y = irradiance.y_coords
-    # Affichage de la répartition du faisceau
-    image = ax.imshow(donnees, origin="lower", cmap="Reds", aspect="equal", extent=[x[0], x[-1], y[0], y[-1]])
+    # Récupération des impacts individuels
+    x = np.asarray(rayons_spot.x)
+    y = np.asarray(rayons_spot.y)
+    if len(x) == 0:
+        ax.set_title("Aucun rayon détecté")
+        return fig
+    # Passage au repère centré sur le détecteur
+    x = x - detector_x
+    # Affichage des impacts
+    ax.scatter(x, y, s=0.5, color="blue", alpha=0.5)
     ax.set_title("Spot Diagram")
     ax.set_xlabel("Position X (mm)")
     ax.set_ylabel("Position Y (mm)")
-    fig.colorbar(image, ax=ax, label="Irradiance (W/mm²)")
+    ax.set_xlim(-detector_width / 2, detector_width / 2)
+    ax.set_ylim(-detector_height / 2, detector_height / 2)
+    ax.set_aspect("equal")
+    ax.grid(True)
     fig.set_size_inches(4, 6)
     fig.tight_layout()
     return fig

@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 # Import dossiers .py
 import parametres as p
 
+
 ### --- Dessin des miroirs --- ###
 def dessiner_miroirs(ax, miroirs):
     for miroir in miroirs:

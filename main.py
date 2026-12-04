@@ -60,30 +60,23 @@ def lancer_simulation(window, spectrum):
         D = valeurs["D"]
         z_observateur = miroirs[-1]["z"] + D
 
-        ### --- Création de la scène Optiland --- ###
-        scene = NSQScene()
-        ### --- Création de la source --- ###
         source_config = ExtendedSourceConfig(spectrum=spectrum, total_flux=1.0, width=source_width, height=source_height, half_angle_deg=angle_max)
-        # scene.add_source("Lampe_Xenon", CoordinateSystem(z=angle_max, ry=np.pi), source_config)
-        scene.add_source("Lampe_Xenon", CoordinateSystem(z=source_z, ry=np.pi), source_config)
-        ### --- Création des miroirs --- ###
-        scene = ajouter_miroirs(scene, miroirs)
-        ### --- Création du détecteur (écran) --- ###
-        detecteur = IrradianceDetectorConfig(width=detector_width, height=detector_height, num_pixels_x=pixels_x, num_pixels_y=pixels_y)
-        scene.add_detector("Detecteur", CoordinateSystem(z=detector_z, x=detector_x), detecteur)
 
-        ### --- CALCUL DE L'IRRADIANCE --- ###
-        resultat_optiland = scene.trace(num_rays=200_000, max_depth=max_reflexions, seed=42)
-        # Récupération des résultats du détecteur
-        irradiance = resultat_optiland.detectors["Detecteur"]
-        # Création de la figure d'irradiance
-        fig_irradiance = irradiance.plot(cmap="gist_rainbow")
-        ax = fig_irradiance.axes[0]
-        ax.set_title("Distribution d'irradiance", fontsize=11)
-        ax.set_xlabel("Position X (mm)")
-        ax.set_ylabel("Position Y (mm)")
-        fig_irradiance.set_size_inches(4, 6)
-        fig_irradiance.tight_layout()
+        # SCÈNE 1 : SPOT DIAGRAM
+        scene_spot = NSQScene()
+        scene_spot.add_source("Lampe_Xenon", CoordinateSystem(z=source_z, ry=np.pi), source_config)
+        scene_spot = ajouter_miroirs(scene_spot, miroirs)
+        detecteur_spot = RayDatabaseConfig(width=detector_width, height=detector_height, max_rays=0)
+        scene_spot.add_detector("Detecteur_Spot", CoordinateSystem(z=detector_z, x=detector_x), detecteur_spot)
+        resultat_spot = scene_spot.trace(num_rays=200_000, max_depth=max_reflexions, seed=42)
+
+        # SCÈNE 2 : IRRADIANCE
+        scene_irradiance = NSQScene()
+        scene_irradiance.add_source("Lampe_Xenon", CoordinateSystem(z=source_z, ry=np.pi), source_config)
+        scene_irradiance = ajouter_miroirs(scene_irradiance, miroirs)
+        detecteur = IrradianceDetectorConfig(width=detector_width, height=detector_height, num_pixels_x=pixels_x, num_pixels_y=pixels_y)
+        scene_irradiance.add_detector("Detecteur", CoordinateSystem(z=detector_z, x=detector_x), detecteur)
+        resultat_irradiance = scene_irradiance.trace( num_rays=200_000, max_depth=max_reflexions, seed=42)
 
         ### --- Schéma optique --- ###
         fig_schema, ax_schema = dessiner_schema_optique(miroirs=miroirs, source_width=source_width, source_z=source_z, detector_x=detector_x, detector_z=detector_z, detector_width=detector_width)
@@ -170,18 +163,15 @@ def lancer_simulation(window, spectrum):
         # Taille angulaire
         afficher_resultats(window, "Resultats_calculs", texte_angles)
         # Irradiance
+        fig_irradiance = irradiance.plot(cmap="hot")
+        fig_irradiance.set_size_inches(4, 6)
+        fig_irradiance.tight_layout()
         afficher_irradiance(window, "Irradiance", fig_irradiance)
-        # Spot diagram
-        # Création du Spot Diagram X-Y avec Optiland
-        fig_spot = calcul_spot_diagram_optiland(irradiance)
-        # Affichage dans l'onglet Spot Diagram
+        # Spot Diagram
+        fig_spot = calcul_spot_diagram_optiland(rayons_spot, detector_x, detector_width, detector_height)
+        fig_spot.set_size_inches(2, 6)
+        fig_spot.tight_layout()
         afficher_spot_diagram(window, "Spot_diagram", fig_spot)
-        # Récupération du mode choisi dans l'IHM
-        # mode_spot = window.Spot_mode.currentText()
-        # Création du Spot Diagram
-        # fig_spot = calcul_spot_diagram(impacts_detecteur, detector_width, mode_spot)
-        # Affichage dans l'onglet Spot Diagram
-        # afficher_spot_diagram(window, "Spot_diagram", fig_spot)
 
     finally:
         progression.close()
