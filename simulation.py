@@ -148,3 +148,20 @@ def tracer_rayon(ax, origine, direction, miroirs, detector_z, detector_x, detect
         direction = np.array(direction_ref)
 
     return (nb_reflexions, compteur, touche_detecteur, historique_miroirs, historique_points, historique_directions)
+
+
+def afficher_spot_diagram(impacts_detecteur):
+    fig, ax = plt.subplots(figsize=(6, 6))
+    if not impacts_detecteur:
+        ax.set_title("Aucun rayon détecté")
+        return fig
+    x = [impact[0] for impact in impacts_detecteur]
+    y = [impact[1] for impact in impacts_detecteur]
+    ax.scatter(x, y, s=5, color="blue", alpha=0.5)
+    ax.set_title("Spot Diagram")
+    ax.set_xlabel("Position X (mm)")
+    ax.set_ylabel("Position Y (mm)")
+    ax.set_aspect("equal")
+    ax.grid(True)
+    fig.tight_layout()
+    return fig
