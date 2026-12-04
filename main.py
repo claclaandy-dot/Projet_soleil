@@ -172,8 +172,10 @@ def lancer_simulation(window, spectrum):
         # Irradiance
         afficher_irradiance(window, "Irradiance", fig_irradiance)
         # Spot diagrame
+        # Récupération du mode choisi dans l'IHM
+        mode_spot = window.Spot_mode.currentText()
         # Création du Spot Diagram
-        fig_spot = calcul_spot_diagram(impacts_detecteur, detector_width)
+        fig_spot = calcul_spot_diagram(impacts_detecteur, detector_width, mode_spot)
         # Affichage dans l'onglet Spot Diagram
         afficher_spot_diagram(window, "Spot_diagram", fig_spot)
         

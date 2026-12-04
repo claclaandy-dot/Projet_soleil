@@ -197,36 +197,11 @@
       <property name="geometry">
        <rect>
         <x>560</x>
-        <y>80</y>
+        <y>100</y>
         <width>491</width>
-        <height>381</height>
+        <height>361</height>
        </rect>
       </property>
-      <widget class="QComboBox" name="Spot_axe_vue">
-       <property name="geometry">
-        <rect>
-         <x>10</x>
-         <y>10</y>
-         <width>111</width>
-         <height>26</height>
-        </rect>
-       </property>
-       <item>
-        <property name="text">
-         <string>Vue suivant Z</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string>Vue suivant X</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string>Vue suivant Y</string>
-        </property>
-       </item>
-      </widget>
      </widget>
      <widget class="QLabel" name="Titre_observation_21">
       <property name="geometry">
@@ -249,6 +224,26 @@
       <property name="text">
        <string>Spot diagrame</string>
       </property>
+     </widget>
+     <widget class="QComboBox" name="Spot_mode">
+      <property name="geometry">
+       <rect>
+        <x>560</x>
+        <y>70</y>
+        <width>211</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <item>
+       <property name="text">
+        <string>Dispersion horizontale (X)</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Profil des impacts (histogramme)</string>
+       </property>
+      </item>
      </widget>
     </widget>
    </widget>
