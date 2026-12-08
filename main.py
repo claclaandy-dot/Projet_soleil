@@ -3,6 +3,7 @@
 
 # Import bibliothèques
 import numpy as np
+import matplotlib.pyplot as plt
 # Import pour Optiland
 from optiland.coordinate_system import CoordinateSystem
 from optiland.nonsequential import (NSQScene, Spectrum, ExtendedSourceConfig, IrradianceDetectorConfig, RayDatabaseConfig)
@@ -69,6 +70,8 @@ def lancer_simulation(window, spectrum):
         detecteur_spot = RayDatabaseConfig(width=detector_width, height=detector_height, max_rays=0)
         scene_spot.add_detector("Detecteur_Spot", CoordinateSystem(z=detector_z, x=detector_x), detecteur_spot)
         resultat_spot = scene_spot.trace(num_rays=200_000, max_depth=max_reflexions, seed=42)
+        # Récupération des rayons pour le Spot Diagram
+        rayons_spot = resultat_spot.detectors["Detecteur_Spot"]
 
         # SCÈNE 2 : IRRADIANCE
         scene_irradiance = NSQScene()
@@ -77,6 +80,8 @@ def lancer_simulation(window, spectrum):
         detecteur = IrradianceDetectorConfig(width=detector_width, height=detector_height, num_pixels_x=pixels_x, num_pixels_y=pixels_y)
         scene_irradiance.add_detector("Detecteur", CoordinateSystem(z=detector_z, x=detector_x), detecteur)
         resultat_irradiance = scene_irradiance.trace( num_rays=200_000, max_depth=max_reflexions, seed=42)
+        # Récupération des données du détecteur
+        irradiance = resultat_irradiance.detectors["Detecteur"]
 
         ### --- Schéma optique --- ###
         fig_schema, ax_schema = dessiner_schema_optique(miroirs=miroirs, source_width=source_width, source_z=source_z, detector_x=detector_x, detector_z=detector_z, detector_width=detector_width)
@@ -172,7 +177,7 @@ def lancer_simulation(window, spectrum):
         fig_spot.set_size_inches(2, 6)
         fig_spot.tight_layout()
         afficher_spot_diagram(window, "Spot_diagram", fig_spot)
-
+ 
     finally:
         progression.close()
         progression.deleteLater()
