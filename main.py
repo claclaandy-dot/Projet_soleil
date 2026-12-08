@@ -183,7 +183,7 @@ def lancer_simulation(window, spectrum):
     finally:
         progression.close()
         progression.deleteLater()
-
+        
 
 ### --- IHM : Lancement --- ###
 app = QApplication([])      # Crée l'application Qt
