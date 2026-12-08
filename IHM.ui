@@ -1747,7 +1747,7 @@
   <widget class="QPushButton" name="Bouton_lancer">
    <property name="geometry">
     <rect>
-     <x>1440</x>
+     <x>850</x>
      <y>590</y>
      <width>121</width>
      <height>41</height>
@@ -1797,7 +1797,7 @@
   <widget class="QPushButton" name="Bouton_reinitialiser">
    <property name="geometry">
     <rect>
-     <x>1570</x>
+     <x>970</x>
      <y>590</y>
      <width>151</width>
      <height>41</height>
@@ -1810,8 +1810,8 @@
        <brush brushstyle="SolidPattern">
         <color alpha="179">
          <red>170</red>
-         <green>85</green>
-         <blue>0</blue>
+         <green>170</green>
+         <blue>127</blue>
         </color>
        </brush>
       </colorrole>
@@ -1821,8 +1821,8 @@
        <brush brushstyle="SolidPattern">
         <color alpha="179">
          <red>170</red>
-         <green>85</green>
-         <blue>0</blue>
+         <green>170</green>
+         <blue>127</blue>
         </color>
        </brush>
       </colorrole>
@@ -1832,8 +1832,8 @@
        <brush brushstyle="SolidPattern">
         <color alpha="179">
          <red>170</red>
-         <green>85</green>
-         <blue>0</blue>
+         <green>170</green>
+         <blue>127</blue>
         </color>
        </brush>
       </colorrole>
@@ -1908,6 +1908,56 @@
    </property>
    <property name="text">
     <string>Résultat du calcul de la taille angulaire</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="Bouton_Enregistrer_Schema">
+   <property name="geometry">
+    <rect>
+     <x>910</x>
+     <y>630</y>
+     <width>121</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="palette">
+    <palette>
+     <active>
+      <colorrole role="Button">
+       <brush brushstyle="SolidPattern">
+        <color alpha="179">
+         <red>85</red>
+         <green>0</green>
+         <blue>255</blue>
+        </color>
+       </brush>
+      </colorrole>
+     </active>
+     <inactive>
+      <colorrole role="Button">
+       <brush brushstyle="SolidPattern">
+        <color alpha="179">
+         <red>85</red>
+         <green>0</green>
+         <blue>255</blue>
+        </color>
+       </brush>
+      </colorrole>
+     </inactive>
+     <disabled>
+      <colorrole role="Button">
+       <brush brushstyle="SolidPattern">
+        <color alpha="179">
+         <red>85</red>
+         <green>0</green>
+         <blue>255</blue>
+        </color>
+       </brush>
+      </colorrole>
+     </disabled>
+    </palette>
+   </property>
+   <property name="text">
+    <string>Enregistrer le schéma</string>
    </property>
   </widget>
  </widget>

@@ -3,11 +3,13 @@
 # Import bibliothèques
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
+from matplotlib.backends.backend_qtagg import NavigationToolbar2QT
 # Import pour l'IHM
 from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout, QWidget, QSizePolicy, QPlainTextEdit, QPushButton, QDoubleSpinBox, QSpinBox, QTableWidget, QTableWidgetItem, QComboBox, QHeaderView
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QDoubleSpinBox, QSpinBox
-from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
+from PySide6.QtWidgets import QFileDialog, QMessageBox
 # Import dossiers .py
 import parametres as p
 from simulation import afficher_spectre_xenon, tracer_rayon
@@ -40,6 +42,9 @@ def afficher_graphique(window, nom_widget, figure):
     # Ajouter le nouveau graphique
     canvas = FigureCanvasQTAgg(figure)
     canvas.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+    # Ajouter la barre d'outils (zoom, déplacement, retour initial)
+    toolbar = NavigationToolbar2QT(canvas, zone)
+    layout.addWidget(toolbar)
     layout.addWidget(canvas)
     canvas.draw()
     return canvas
@@ -114,12 +119,6 @@ def calcul_spot_diagram_optiland(rayons_spot, detector_x, detector_width, detect
 # --- Affichage du spot diagram --- ###
 def afficher_spot_diagram(window, nom_widget, fig_spot):
     afficher_graphique(window, "Spot_diagram", fig_spot)
-
-
-'''
-### --- Affichage du schéma optique --- ###
-def schema_optique(window, nom_widget, fig_schema):
-    return afficher_graphique(window, nom_widget, fig_schema)'''
 
 
 def schema_optique(window, nom_widget, fig_schema):
@@ -222,6 +221,16 @@ def schema_optique(window, nom_widget, fig_schema):
         canvas.draw_idle()
     bouton_reset.clicked.connect(reset_zoom)
     return canvas
+
+
+def enregistrer_schema_optique(window, figure):
+    chemin, _ = QFileDialog.getSaveFileName(window, "Enregistrer le schéma optique", "schema_optique.png", "Image PNG (*.png);;Image JPEG (*.jpg);;Fichier PDF (*.pdf)")
+    if chemin:
+        try:
+            figure.savefig(chemin, dpi=300, bbox_inches="tight")
+            QMessageBox.information(window, "Enregistrement réussi", "Le schéma optique a été enregistré.")
+        except Exception as e:
+            QMessageBox.critical(window, "Erreur", f"Impossible d'enregistrer le schéma : {e}")
 
 
 ### --- Affichage des résultats --- ###

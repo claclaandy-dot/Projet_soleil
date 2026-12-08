@@ -12,7 +12,7 @@ from PySide6.QtWidgets import QApplication, QMessageBox
 from PySide6.QtCore import QFile, Qt
 from PySide6.QtUiTools import QUiLoader
 # Import dossiers .py
-from IHM import spectre_xenon, schema_optique, afficher_resultats, afficher_irradiance, initialiser_parametres, initialiser_tableau_miroirs, recuperer_parametres, calcul_spot_diagram, afficher_spot_diagram, calcul_spot_diagram_optiland
+from IHM import spectre_xenon, schema_optique, afficher_resultats, afficher_irradiance, initialiser_parametres, initialiser_tableau_miroirs, recuperer_parametres, calcul_spot_diagram, afficher_spot_diagram, calcul_spot_diagram_optiland, enregistrer_schema_optique
 from simulation import afficher_spectre_xenon, tracer_rayon
 from calculs import ajouter_miroirs
 from schema import dessiner_schema_optique
@@ -169,14 +169,16 @@ def lancer_simulation(window, spectrum):
         afficher_resultats(window, "Resultats_calculs", texte_angles)
         # Irradiance
         fig_irradiance = irradiance.plot(cmap="hot")
-        fig_irradiance.set_size_inches(4, 6)
+        fig_irradiance.set_size_inches(4, 8)
         fig_irradiance.tight_layout()
         afficher_irradiance(window, "Irradiance", fig_irradiance)
         # Spot Diagram
         fig_spot = calcul_spot_diagram_optiland(rayons_spot, detector_x, detector_width, detector_height)
-        fig_spot.set_size_inches(2, 6)
+        fig_spot.set_size_inches(2, 10)
         fig_spot.tight_layout()
         afficher_spot_diagram(window, "Spot_diagram", fig_spot)
+
+        window.Bouton_Enregistrer_Schema.clicked.connect(lambda: enregistrer_schema_optique(window, fig_schema))
  
     finally:
         progression.close()
