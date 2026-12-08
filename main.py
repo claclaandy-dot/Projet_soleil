@@ -12,11 +12,11 @@ from PySide6.QtWidgets import QApplication, QMessageBox
 from PySide6.QtCore import QFile, Qt
 from PySide6.QtUiTools import QUiLoader
 # Import dossiers .py
-from IHM import spectre_xenon, schema_optique, afficher_resultats, afficher_irradiance, initialiser_parametres, initialiser_tableau_miroirs, recuperer_parametres, calcul_spot_diagram, afficher_spot_diagram, calcul_spot_diagram_optiland, enregistrer_schema_optique
+from IHM import spectre_xenon, schema_optique, afficher_resultats, afficher_irradiance, initialiser_parametres, initialiser_tableau_miroirs, recuperer_parametres, afficher_spot_diagram, enregistrer_schema_optique
 from simulation import afficher_spectre_xenon, tracer_rayon
 from calculs import ajouter_miroirs
 from schema import dessiner_schema_optique
-from resultats import calculer_image_systeme, calculer_taille_angulaire_image, calculer_extremites_image, calculer_angle_apparent
+from resultats import calculer_image_systeme, calculer_taille_angulaire_image, calculer_extremites_image, calculer_angle_apparent, calcul_spot_diagram_optiland
 import parametres as p
 
 

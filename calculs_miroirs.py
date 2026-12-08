@@ -2,6 +2,7 @@
 
 # Import bibliothèques
 import numpy as np
+import matplotlib.pyplot as plt
 # Import pour Optiland
 from optiland.coordinate_system import CoordinateSystem
 from optiland.nonsequential import MirrorConfig
@@ -130,3 +131,37 @@ def calcul_reflexion(direction, normale):
     # Normalisation
     norme = np.sqrt(dx_ref**2 + dz_ref**2)
     return (dx_ref / norme, dz_ref / norme)
+
+''' OLD CALCUL
+def calcul_spot_diagram(impacts_detecteur, detector_width, mode="Dispersion horizontale (X)"):
+    fig, ax = plt.subplots(figsize=(6, 6))
+    if not impacts_detecteur:
+        ax.set_title("Aucun impact sur le détecteur")
+        return fig
+    # Extraction des positions horizontales
+    x = np.array([impact["x"] for impact in impacts_detecteur])
+    if mode == "Dispersion horizontale (X)":
+        # Affichage des impacts
+        y = np.zeros(len(x))
+        ax.scatter(x, y, s=12, color="blue", alpha=0.6)
+        ax.axvline(0, color="red", linestyle="--", label="Axe optique")
+        ax.set_title("Dispersion horizontale des impacts")
+        ax.set_xlabel("Position X (mm)")
+        ax.set_ylabel("Impacts")
+        ax.set_xlim(-detector_width / 2, detector_width / 2)
+        ax.set_ylim(-1, 1)
+        ax.set_yticks([])
+        ax.grid(True, axis="x")
+        ax.legend()
+    elif mode == "Profil des impacts (histogramme)":
+        # Histogramme de la position des impacts
+        ax.hist(x, bins=30, color="royalblue", edgecolor="black")
+        ax.axvline(0, color="red", linestyle="--", label="Axe optique")
+        ax.set_title("Profil de répartition des impacts")
+        ax.set_xlabel("Position X (mm)")
+        ax.set_ylabel("Nombre d'impacts")
+        ax.set_xlim(-detector_width / 2, detector_width / 2)
+        ax.grid(True, axis="y")
+        ax.legend()
+    fig.tight_layout()
+    return fig'''

@@ -240,3 +240,27 @@ def calculer_taille_angulaire_image(position_image, taille_image, position_detec
         "angle_rad": angle_rad,
         "angle_deg": angle_deg
     }
+
+
+def calcul_spot_diagram_optiland(rayons_spot, detector_x, detector_width, detector_height):
+    fig, ax = plt.subplots(figsize=(6, 6))
+    # Récupération des impacts individuels
+    x = np.asarray(rayons_spot.x)
+    y = np.asarray(rayons_spot.y)
+    if len(x) == 0:
+        ax.set_title("Aucun rayon détecté")
+        return fig
+    # Passage au repère centré sur le détecteur
+    x = x - detector_x
+    # Affichage des impacts
+    ax.scatter(x, y, s=0.5, color="blue", alpha=0.5)
+    ax.set_title("Spot Diagram")
+    ax.set_xlabel("Position X (mm)")
+    ax.set_ylabel("Position Y (mm)")
+    ax.set_xlim(-detector_width / 2, detector_width / 2)
+    ax.set_ylim(-detector_height / 2, detector_height / 2)
+    ax.set_aspect("equal")
+    ax.grid(True)
+    fig.set_size_inches(4, 6)
+    fig.tight_layout()
+    return fig
